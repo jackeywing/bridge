@@ -350,19 +350,106 @@
         } catch (e) {}
       }
 
-      function speak(text, btnEl) {
-        if (muted) return;
+      // ===================== 3级标准女声语音引擎（对齐「三上-语文」zh-CN-XiaoxiaoNeural, rate=-4%, pitch=+0Hz） =====================
+      const BRIDGE_AUDIO_BASE = "./audio/";
+      const BRIDGE_AUDIO_MAP = {
+        "一方出大一方小，顶级大牌全兑现，绝不撞车不拿零！": "clips/9567c71eca55.mp3",
+        "次级先逼再升级，飞牌看准再出手！": "clips/22cd8deb331a.mp3",
+        "顶级大牌先保底，绝不撞车绝不埋！": "clips/14d267e8252c.mp3",
+        "一级考级不叫牌，防撞保底先打巧，能赢则赢争满分！": "clips/094e3592f52a.mp3",
+        "单列红黑从大排，将牌放在明手右。": "clips/66e9618436ff.mp3",
+        "有将定约先清将，清光敌将立刻停！": "clips/ab1c71c3a7af.mp3",
+        "技巧花色要先打，能赢则赢别犹豫，多赢一墩冲满分！": "clips/71eb78574256.mp3",
+        "八张做将七无将，有将可将吃，无将只能垫。": "clips/ac9ef99857bb.mp3",
+        "对手清光立刻停，剩将留到最后赢！": "clips/df9549340b06.mp3",
+        "有将拿到先清将，每轮盯紧算余量！": "clips/f0dbde2dab32.mp3",
+        "位置对了从小飞，位置错了直接拿；有将先清防将吃！": "clips/832ea04d4925.mp3",
+        "迷你桥牌加六算，正好 make 超加宕减。": "clips/01e839a19365.mp3",
+        "有次级先发展，逼出大牌就升级，升完立刻兑现掉！": "clips/0ab39eb32e9f.mp3",
+        "首攻之后再摊牌，从大到小红黑排，将牌放在明手右。": "clips/8c7957789cb1.mp3",
+        "一级考级不叫牌，六张小局仔细排；顶级大牌先保底，绝不撞车绝不埋。技巧花色要早打，能赢则赢别发呆；次级大牌先发展，逼出大牌赢墩来！飞牌看准敌大牌，从小向大飞出来；位置不对别硬飞，稳拿顶级最自在！有将定约先清将，清光敌将立刻停；剩将留到最后收，步步稳赢拿满分！": "clips/521b2445d7fd.mp3",
+        "老师提示：红心K在东家一定飞不中，不用去飞红心了，直接兑现红心A拿1墩；黑桃有次级大牌KQ，先出K或Q逼出西家黑桃A升级再拿1墩，共赢2墩！": "clips/aaf9c25c3ee9.mp3",
+        "专项要点：黑桃和方块两门花色都有顶级大牌AKQ分在两家，牢记一方出大、另一方出小，绝不撞车，6墩全拿！": "clips/4dffbd7fb4e1.mp3",
+        "老师提示：先打有技巧的花色方块！从南家出小方块4飞西家的方块Q一定能飞中，方块赢3墩；再打梅花注意一方出大一方出小别撞车，6墩全得！": "clips/763115dc74b8.mp3",
+        "不错哦，已经拿到保底赢墩！再试试冲刺满分吧！": "clips/5cbcfe289c31.mp3",
+        "专项要点：红心有顶级大牌AKQ共3墩，梅花缺AK但有次级QJ10！先发展梅花用Q和J逼出对手的A和K，让梅花10升级成第4个赢墩！": "clips/67cf870c7ac2.mp3",
+        "太棒了！这副牌拿到了满分！": "clips/447c15fe5d0a.mp3",
+        "答对啦！真厉害！": "clips/435ad30b4eab.mp3",
+        "再仔细想想哦！": "clips/ea18bb7ca4f8.mp3",
+        "专项要点：对手共有3张红心将牌，东家只有1张黑桃！如果先打黑桃会被东家红心8将吃！必须先清2轮红心清光对手将牌，再收黑桃和剩将，6墩全得！": "clips/65a6787ae2ed.mp3",
+        "低于保底赢墩啦，考级可能会零分哦，仔细看看提示再试一次！": "clips/e877ce9b947e.mp3"
+      };
+      let _curAudio = null;
+      let _audioRun = 0;
+      let _cachedVoice = null;
+
+      function pickBestZhFemaleVoice() {
+        try {
+          if (!("speechSynthesis" in window)) return null;
+          const voices = window.speechSynthesis.getVoices() || [];
+          const score = v => {
+            const name = String(v.name || "");
+            const lang = String(v.lang || "").toLowerCase();
+            if (!lang.startsWith("zh")) return -100;
+            if (/yunxi|yunjian|yunyang|yunze|kangkang|male|sinji|hk|cantonese|tw|meijia/i.test(name) || /zh-hk|zh_hk|zh-tw|zh_tw/.test(lang)) return -50;
+            if (/xiaoxiao.*online|xiaoxiao.*natural/i.test(name)) return 100;
+            if (/xiaoxiao/i.test(name)) return 92;
+            if (/xiaoyi/i.test(name)) return 88;
+            if (/google\s*普通话|google.*mandarin/i.test(name)) return 82;
+            if (/tingting.*(enhanced|premium)/i.test(name)) return 78;
+            if (/tingting/i.test(name)) return 72;
+            if (/lili|yaoyao|huihui|xiaochen|xiaohan|xiaomeng|xiaomo|xiaorui|xiaoshuang|xiaoxuan/i.test(name)) return 66;
+            if (lang === "zh-cn" || lang === "zh_cn") return 30;
+            return 10;
+          };
+          const best = voices.map(v => ({ v, s: score(v) })).filter(x => x.s > 0).sort((a, b) => b.s - a.s)[0];
+          return best ? best.v : null;
+        } catch (e) { return null; }
+      }
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        _cachedVoice = pickBestZhFemaleVoice();
+        window.speechSynthesis.onvoiceschanged = () => { _cachedVoice = pickBestZhFemaleVoice(); };
+      }
+
+      function stopCurrentAudio() {
+        _audioRun++;
+        if (_curAudio) { try { _curAudio.pause(); _curAudio = null; } catch (e) {} }
+        try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+        document.querySelectorAll(".btn-listen").forEach(b => b.classList.remove("speaking"));
+      }
+
+      function speakSynth(text, btnEl) {
         try {
           if (!("speechSynthesis" in window)) return;
           window.speechSynthesis.cancel();
           const u = new SpeechSynthesisUtterance(text);
-          u.lang = "zh-CN"; u.rate = 0.92; u.pitch = 1.08;
-          document.querySelectorAll(".btn-listen").forEach(b => b.classList.remove("speaking"));
+          const voice = _cachedVoice || pickBestZhFemaleVoice();
+          if (voice) u.voice = voice;
+          u.lang = "zh-CN"; u.rate = 0.96; u.pitch = 1.03;
           u.onstart = () => { if (btnEl) btnEl.classList.add("speaking"); };
           u.onend = () => { if (btnEl) btnEl.classList.remove("speaking"); };
           u.onerror = () => { if (btnEl) btnEl.classList.remove("speaking"); };
           window.speechSynthesis.speak(u);
         } catch (e) {}
+      }
+
+      function speak(text, btnEl) {
+        if (muted || !text) return;
+        stopCurrentAudio();
+        const runId = ++_audioRun;
+        const rel = BRIDGE_AUDIO_MAP[text];
+        if (rel && BRIDGE_AUDIO_BASE) {
+          try {
+            const a = new Audio(BRIDGE_AUDIO_BASE + rel);
+            _curAudio = a;
+            a.onplay = () => { if (runId === _audioRun && btnEl) btnEl.classList.add("speaking"); };
+            a.onended = () => { if (runId === _audioRun) { _curAudio = null; if (btnEl) btnEl.classList.remove("speaking"); } };
+            a.onerror = () => { if (runId === _audioRun) { _curAudio = null; speakSynth(text, btnEl); } };
+            a.play().catch(() => { if (runId === _audioRun) { _curAudio = null; speakSynth(text, btnEl); } });
+            return;
+          } catch (e) {}
+        }
+        speakSynth(text, btnEl);
       }
 
       function boomConfetti() {
@@ -426,11 +513,11 @@
       const makeHand = list => list.map(code => ({ id:code, suit:code[0], rank:code.slice(1), val:RANK_VAL[code.slice(1)] })).sort((a,b) => SUIT_ORDER[a.suit]-SUIT_ORDER[b.suit] || b.val-a.val);
 
       const DEALS = [
-        { id:"d1", short:"原题① 飞西家♦Q", title:"老师真题 ① · 方块飞牌 + 梅花防撞车", trump:"NT", minTricks:5, maxTricks:6, goalText:"保底 5 墩（<5墩0分）｜满分 6 墩全得！", hint:"💡 老师提示：先打有技巧的花色（方块）！从南家出 ♦4 飞西家 ♦Q 一定飞中，再打梅花防撞车，6 墩全得！", reviewFull:"🎉 6 墩全得满分！完美做到“先打技巧花色 + 飞西家 ♦Q + 梅花不撞车”！", reviewMin:"✅ 拿到 5 墩保底！重打一次先从南家出 ♦4 飞西家 ♦Q（西出小，北放 ♦J）拿 6 墩满分！", reviewLow:"⚠️ 低于 5 墩会 0 分哦！检查是不是梅花 Q 撞到 AK 了？再试一次！", hands:{ N:["♣A","♣K","♣4","♦A","♦J","♦6"], S:["♣Q","♣8","♣6","♦K","♦10","♦4"], W:["♣J","♣7","♣3","♦Q","♦5","♦3"], E:["♣10","♣9","♣5","♦9","♦8","♦7"] } },
-        { id:"d2", short:"原题② 放弃飞牌+次级", title:"老师真题 ② · 识破红心飞不中 + 黑桃次级升级", trump:"NT", minTricks:1, maxTricks:2, goalText:"保底 1 墩（♥A）｜满分 2 墩（♥A + ♠次级）！", hint:"💡 老师提示：♥K 在东家一定飞不中，直接拿 ♥A（1墩）；黑桃先打 ♠K/Q 逼出西家 ♠A 升级再拿 1 墩！", reviewFull:"🎉 2 墩满分！红心顶级 1 墩 + 黑桃次级升级 1 墩，和老师示范一模一样！", reviewMin:"✅ 拿到 1 墩保底。试试先出黑桃 ♠K/♠Q 逼出西家 ♠A，多拿 1 墩！", reviewLow:"⚠️ 0 墩啦！♥A 直接兑现别浪费，黑桃先出 K/Q 逼出 A！", hands:{ N:["♠8","♠7","♠6","♥A","♥Q","♥9"], S:["♠K","♠Q","♠5","♥8","♥7","♥4"], W:["♠A","♠9","♠4","♥10","♥6","♥3"], E:["♠J","♠10","♠3","♥K","♥J","♥5"] } },
-        { id:"d3", short:"专项③ 顶级防撞车", title:"专项 ③ · 两门顶级大牌零撞车", trump:"NT", minTricks:5, maxTricks:6, goalText:"保底 5 墩｜满分 6 墩全得！", hint:"💡 专项要点：黑桃 S:AK3/N:Q64，方块 S:AQ3/N:K75。严格一方出大、另一方出小，6 墩全得！", reviewFull:"🎉 6 墩全得！两门顶级大牌零撞车！", reviewMin:"✅ 拿到 5 墩。有 1 墩大牌撞车浪费了，再来一次拿 6 墩！", reviewLow:"⚠️ 撞车太多啦！出 AK 时同伴一定要跟最小牌！", hands:{ N:["♠Q","♠6","♠4","♦K","♦7","♦5"], S:["♠A","♠K","♠3","♦A","♦Q","♦3"], W:["♠J","♠9","♠7","♦J","♦9","♦6"], E:["♠10","♠8","♠5","♦10","♦8","♦4"] } },
-        { id:"d4", short:"专项④ QJ10次级升级", title:"专项 ④ · 次级 QJ10 逼出 AK 升级", trump:"NT", minTricks:3, maxTricks:4, goalText:"保底 3 墩（♥AKQ）｜满分 4 墩（+♣10升级）！", hint:"💡 专项要点：先用 ♣Q、♣J 逼出对手的 ♣AK，把 ♣10 升级成第 4 墩，再稳拿红心 AKQ！", reviewFull:"🎉 4 墩满分！♣QJ 逼出 ♣AK 升级 ♣10，超棒！", reviewMin:"✅ 3 墩保底。试试先打梅花 Q、J 逼出 AK，让 ♣10 升级！", reviewLow:"⚠️ 低于 3 墩保底啦！红心 AKQ 别撞车，记得先发展梅花次级！", hands:{ N:["♣8","♣6","♣3","♥A","♥K","♥4"], S:["♣Q","♣J","♣10","♥Q","♥7","♥5"], W:["♣A","♣9","♣4","♥J","♥9","♥6"], E:["♣K","♣7","♣5","♥10","♥8","♥3"] } },
-        { id:"d5", short:"专项⑤ 有将先清将", title:"专项 ⑤ · 红心将牌先清将防将吃", trump:"♥", minTricks:5, maxTricks:6, goalText:"将牌 ♥｜保底 5 墩｜满分 6 墩全得！", hint:"💡 专项要点：对手共有 3 张红心将牌，东家只有 1 张黑桃！必须先清 2 轮红心清光对手将牌，否则黑桃大牌会被东家 ♥8 将吃！", reviewFull:"🎉 6 墩全得！先清光对手 3 张将牌再收黑桃，完美防将吃！", reviewMin:"✅ 5 墩。是不是被东家将吃了一张黑桃？先出 ♥A、♥Q 清光将牌再打黑桃！", reviewLow:"⚠️ 被对手将吃太多啦！有将牌局第一步一定先清光对手将牌！", hands:{ N:["♥K","♥9","♠A","♠K","♠Q","♠4"], S:["♥A","♥Q","♥J","♥6","♠6","♠3"], W:["♥10","♥5","♠J","♠9","♠8","♠7"], E:["♥8","♠10","♣9","♣7","♣5","♣3"] } }
+        { id:"d1", short:"原题① 飞西家♦Q", title:"老师真题 ① · 方块飞牌 + 梅花防撞车", trump:"NT", minTricks:5, maxTricks:6, goalText:"保底 5 墩（<5墩0分）｜满分 6 墩全得！", hint:"💡 老师提示：先打有技巧的花色（方块）！从南家出 ♦4 飞西家 ♦Q 一定飞中，再打梅花防撞车，6 墩全得！", hintVoice:"老师提示：先打有技巧的花色方块！从南家出小方块4飞西家的方块Q一定能飞中，方块赢3墩；再打梅花注意一方出大一方出小别撞车，6墩全得！", reviewFull:"🎉 6 墩全得满分！完美做到“先打技巧花色 + 飞西家 ♦Q + 梅花不撞车”！", reviewMin:"✅ 拿到 5 墩保底！重打一次先从南家出 ♦4 飞西家 ♦Q（西出小，北放 ♦J）拿 6 墩满分！", reviewLow:"⚠️ 低于 5 墩会 0 分哦！检查是不是梅花 Q 撞到 AK 了？再试一次！", hands:{ N:["♣A","♣K","♣4","♦A","♦J","♦6"], S:["♣Q","♣8","♣6","♦K","♦10","♦4"], W:["♣J","♣7","♣3","♦Q","♦5","♦3"], E:["♣10","♣9","♣5","♦9","♦8","♦7"] } },
+        { id:"d2", short:"原题② 放弃飞牌+次级", title:"老师真题 ② · 识破红心飞不中 + 黑桃次级升级", trump:"NT", minTricks:1, maxTricks:2, goalText:"保底 1 墩（♥A）｜满分 2 墩（♥A + ♠次级）！", hint:"💡 老师提示：♥K 在东家一定飞不中，直接拿 ♥A（1墩）；黑桃先打 ♠K/Q 逼出西家 ♠A 升级再拿 1 墩！", hintVoice:"老师提示：红心K在东家一定飞不中，不用去飞红心了，直接兑现红心A拿1墩；黑桃有次级大牌KQ，先出K或Q逼出西家黑桃A升级再拿1墩，共赢2墩！", reviewFull:"🎉 2 墩满分！红心顶级 1 墩 + 黑桃次级升级 1 墩，和老师示范一模一样！", reviewMin:"✅ 拿到 1 墩保底。试试先出黑桃 ♠K/♠Q 逼出西家 ♠A，多拿 1 墩！", reviewLow:"⚠️ 0 墩啦！♥A 直接兑现别浪费，黑桃先出 K/Q 逼出 A！", hands:{ N:["♠8","♠7","♠6","♥A","♥Q","♥9"], S:["♠K","♠Q","♠5","♥8","♥7","♥4"], W:["♠A","♠9","♠4","♥10","♥6","♥3"], E:["♠J","♠10","♠3","♥K","♥J","♥5"] } },
+        { id:"d3", short:"专项③ 顶级防撞车", title:"专项 ③ · 两门顶级大牌零撞车", trump:"NT", minTricks:5, maxTricks:6, goalText:"保底 5 墩｜满分 6 墩全得！", hint:"💡 专项要点：黑桃 S:AK3/N:Q64，方块 S:AQ3/N:K75。严格一方出大、另一方出小，6 墩全得！", hintVoice:"专项要点：黑桃和方块两门花色都有顶级大牌AKQ分在两家，牢记一方出大、另一方出小，绝不撞车，6墩全拿！", reviewFull:"🎉 6 墩全得！两门顶级大牌零撞车！", reviewMin:"✅ 拿到 5 墩。有 1 墩大牌撞车浪费了，再来一次拿 6 墩！", reviewLow:"⚠️ 撞车太多啦！出 AK 时同伴一定要跟最小牌！", hands:{ N:["♠Q","♠6","♠4","♦K","♦7","♦5"], S:["♠A","♠K","♠3","♦A","♦Q","♦3"], W:["♠J","♠9","♠7","♦J","♦9","♦6"], E:["♠10","♠8","♠5","♦10","♦8","♦4"] } },
+        { id:"d4", short:"专项④ QJ10次级升级", title:"专项 ④ · 次级 QJ10 逼出 AK 升级", trump:"NT", minTricks:3, maxTricks:4, goalText:"保底 3 墩（♥AKQ）｜满分 4 墩（+♣10升级）！", hint:"💡 专项要点：先用 ♣Q、♣J 逼出对手的 ♣AK，把 ♣10 升级成第 4 墩，再稳拿红心 AKQ！", hintVoice:"专项要点：红心有顶级大牌AKQ共3墩，梅花缺AK但有次级QJ10！先发展梅花用Q和J逼出对手的A和K，让梅花10升级成第4个赢墩！", reviewFull:"🎉 4 墩满分！♣QJ 逼出 ♣AK 升级 ♣10，超棒！", reviewMin:"✅ 3 墩保底。试试先打梅花 Q、J 逼出 AK，让 ♣10 升级！", reviewLow:"⚠️ 低于 3 墩保底啦！红心 AKQ 别撞车，记得先发展梅花次级！", hands:{ N:["♣8","♣6","♣3","♥A","♥K","♥4"], S:["♣Q","♣J","♣10","♥Q","♥7","♥5"], W:["♣A","♣9","♣4","♥J","♥9","♥6"], E:["♣K","♣7","♣5","♥10","♥8","♥3"] } },
+        { id:"d5", short:"专项⑤ 有将先清将", title:"专项 ⑤ · 红心将牌先清将防将吃", trump:"♥", minTricks:5, maxTricks:6, goalText:"将牌 ♥｜保底 5 墩｜满分 6 墩全得！", hint:"💡 专项要点：对手共有 3 张红心将牌，东家只有 1 张黑桃！必须先清 2 轮红心清光对手将牌，否则黑桃大牌会被东家 ♥8 将吃！", hintVoice:"专项要点：对手共有3张红心将牌，东家只有1张黑桃！如果先打黑桃会被东家红心8将吃！必须先清2轮红心清光对手将牌，再收黑桃和剩将，6墩全得！", reviewFull:"🎉 6 墩全得！先清光对手 3 张将牌再收黑桃，完美防将吃！", reviewMin:"✅ 5 墩。是不是被东家将吃了一张黑桃？先出 ♥A、♥Q 清光将牌再打黑桃！", reviewLow:"⚠️ 被对手将吃太多啦！有将牌局第一步一定先清光对手将牌！", hands:{ N:["♥K","♥9","♠A","♠K","♠Q","♠4"], S:["♥A","♥Q","♥J","♥6","♠6","♠3"], W:["♥10","♥5","♠J","♠9","♠8","♠7"], E:["♥8","♠10","♣9","♣7","♣5","♣3"] } }
       ];
 
       const QUIZ = [
@@ -735,10 +822,10 @@
             if (g.trickNum >= 6) {
               g.finished = true;
               if (g.nsTricks >= g.deal.maxTricks) {
-                g.status = g.deal.reviewFull; g.statusTone = "good"; chime("ok"); boomConfetti();
+                g.status = g.deal.reviewFull; g.statusTone = "good"; chime("ok"); boomConfetti(); speak("太棒了！这副牌拿到了满分！");
                 if (!state.dealsFull[g.deal.id]) { state.dealsFull[g.deal.id] = true; store.set("bridge_l1_off_deals", state.dealsFull); updateHUD(); }
-              } else if (g.nsTricks >= g.deal.minTricks) { g.status = g.deal.reviewMin; g.statusTone = "warn"; chime("ok"); }
-              else { g.status = g.deal.reviewLow; g.statusTone = "bad"; chime("err"); }
+              } else if (g.nsTricks >= g.deal.minTricks) { g.status = g.deal.reviewMin; g.statusTone = "warn"; chime("ok"); speak("不错哦，已经拿到保底赢墩！再试试冲刺满分吧！"); }
+              else { g.status = g.deal.reviewLow; g.statusTone = "bad"; chime("err"); speak("低于保底赢墩啦，考级可能会零分哦，仔细看看提示再试一次！"); }
               renderPractice();
             } else {
               g.trickNum++; g.turn = win.seat;
@@ -756,7 +843,8 @@
         document.getElementById("deal-selector").innerHTML = DEALS.map((x, i) => `<button data-didx="${i}" class="toy-btn ${i===state.dealIdx?"sky":state.dealsFull[x.id]?"mint":""}" type="button">${state.dealsFull[x.id]?"⭐ ":""}${x.short}</button>`).join("");
         document.querySelectorAll("[data-didx]").forEach(b => b.onclick = () => startDeal(Number(b.dataset.didx)));
 
-        document.getElementById("deal-mission").innerHTML = `<div><div style="font-size:14px;font-weight:900;color:#92400e;">${d.title}</div><div style="font-size:12px;font-weight:800;color:#b45309;">🎯 ${d.goalText}</div></div><div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="pill-amber">定约：${d.trump==="NT"?"NT 无将":d.trump+" 将牌"}</span><span class="pill-mint">我方 NS：${g.nsTricks}</span><span class="pill-coral">对手 EW：${g.ewTricks}</span></div>`;
+        document.getElementById("deal-mission").innerHTML = `<div><div style="font-size:14px;font-weight:900;color:#92400e;">${d.title}</div><div style="font-size:12px;font-weight:800;color:#b45309;">🎯 ${d.goalText}</div></div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;"><button id="btn-read-hint" class="btn-listen" style="padding:3px 11px;font-size:12px;" type="button"><span class="wave"><i></i><i></i><i></i></span> 听老师提示</button><span class="pill-amber">定约：${d.trump==="NT"?"NT 无将":d.trump+" 将牌"}</span><span class="pill-mint">我方 NS：${g.nsTricks}</span><span class="pill-coral">对手 EW：${g.ewTricks}</span></div>`;
+        const rhBtn = document.getElementById("btn-read-hint"); if (rhBtn) rhBtn.onclick = () => speak(d.hintVoice || d.hint, rhBtn);
 
         const actS = !g.finished && !g.resolving && g.turn === "S", actN = !g.finished && !g.resolving && g.turn === "N";
         const legS = actS ? new Set(legalCards(g.hands.S, g.trick).map(c => c.id)) : new Set();
@@ -823,8 +911,8 @@
         }).join("");
         list.querySelectorAll("[data-qi]").forEach(b => b.onclick = () => {
           const qi = Number(b.dataset.qi), oi = Number(b.dataset.oi); state.quiz[qi] = oi;
-          if (oi === QUIZ[qi].ans) { state.quizMood = "happy"; chime("ok"); if (QUIZ.every((_, idx) => state.quiz[idx] !== undefined) && QUIZ.filter((q, idx) => state.quiz[idx] === q.ans).length >= 7) boomConfetti(); }
-          else { state.quizMood = "wiggle"; chime("err"); }
+          if (oi === QUIZ[qi].ans) { state.quizMood = "happy"; chime("ok"); speak("答对啦！真厉害！"); if (QUIZ.every((_, idx) => state.quiz[idx] !== undefined) && QUIZ.filter((q, idx) => state.quiz[idx] === q.ans).length >= 7) boomConfetti(); }
+          else { state.quizMood = "wiggle"; chime("err"); speak("再仔细想想哦！"); }
           renderQuiz();
         });
       }
@@ -834,7 +922,7 @@
       document.getElementById("medal-close").onclick = () => document.getElementById("medal-modal").classList.remove("open");
       document.getElementById("medal-modal").onclick = e => { if (e.target.id === "medal-modal") e.target.classList.remove("open"); };
       const mb = document.getElementById("mute-btn"); mb.textContent = muted ? "🔇" : "🔊";
-      mb.onclick = () => { muted = !muted; store.set("bridge_l1_off_muted", muted); mb.textContent = muted ? "🔇" : "🔊"; if (!muted) chime("ok"); };
+      mb.onclick = () => { muted = !muted; store.set("bridge_l1_off_muted", muted); mb.textContent = muted ? "🔇" : "🔊"; if (muted) stopCurrentAudio(); else chime("ok"); };
       document.getElementById("btn-toggle-open").onclick = () => { state.openHands = !state.openHands; renderPractice(); };
       document.getElementById("btn-deal-reset").onclick = () => startDeal(state.dealIdx);
       document.getElementById("quiz-reset-btn").onclick = () => { state.quiz = {}; state.quizMood = "curious"; renderQuiz(); };
