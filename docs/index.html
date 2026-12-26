@@ -3,169 +3,136 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>桥牌骑士 · 三年级快乐闯关图谱（离线版）</title>
+  <title>桥牌骑士 · 一级考级知识点与6张牌实战</title>
   <style>
-    :root {
-      --ink: #1e293b;
-      --ink-d: #0f172a;
-      --muted: #64748b;
-      --ui-font: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
-    }
+    :root { --ink:#1e293b; --ink-d:#0f172a; --muted:#64748b; }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0; padding: 0; min-height: 100vh; overflow-x: hidden;
-      font-family: var(--ui-font); color: var(--ink); font-size: 14px;
-      background: linear-gradient(160deg, #e0f2fe 0%, #fefce8 52%, #ffedd5 100%);
+      margin:0; padding:0; min-height:100vh; overflow-x:hidden; color:var(--ink); font-size:14px;
+      font-family:"PingFang SC","Hiragino Sans GB",-apple-system,BlinkMacSystemFont,sans-serif;
+      background:linear-gradient(160deg, #e0f2fe 0%, #fefce8 52%, #ffedd5 100%);
     }
-    button { font-family: inherit; cursor: pointer; }
-    .hidden { display: none !important; }
+    button { font-family:inherit; cursor:pointer; }
+    .hidden { display:none !important; }
 
-    .app-shell { position: relative; max-width: 1180px; margin: 0 auto; padding: 14px 16px 32px; display: flex; flex-direction: column; gap: 14px; }
-    .app-shell::before {
-      content: ""; position: fixed; top: -65px; right: -45px; width: 240px; height: 240px;
-      border-radius: 50%; background: rgba(254, 240, 138, 0.45); z-index: 0; pointer-events: none;
-    }
-    .app-shell::after {
-      content: ""; position: fixed; bottom: -55px; left: -55px; width: 260px; height: 260px;
-      border-radius: 50%; background: rgba(186, 230, 253, 0.48); z-index: 0; pointer-events: none;
-    }
-    .app-shell > * { position: relative; z-index: 1; }
+    .app-shell { position:relative; max-width:1180px; margin:0 auto; padding:14px 16px 32px; display:flex; flex-direction:column; gap:14px; }
+    .app-shell::before { content:""; position:fixed; top:-65px; right:-45px; width:240px; height:240px; border-radius:50%; background:rgba(254,240,138,0.45); z-index:0; pointer-events:none; }
+    .app-shell::after { content:""; position:fixed; bottom:-55px; left:-55px; width:260px; height:260px; border-radius:50%; background:rgba(186,230,253,0.48); z-index:0; pointer-events:none; }
+    .app-shell > * { position:relative; z-index:1; }
 
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      background: #ffffff; border: 3px solid #bae6fd; border-radius: 24px;
-      padding: 10px 16px; box-shadow: 0 5px 0 #e0f2fe, 0 10px 24px rgba(14,165,233,0.12);
-    }
-    .brand-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .brand-badge {
-      width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 24px;
-      background: linear-gradient(135deg, #fbbf24, #fb923c); box-shadow: 0 3px 0 #d97706;
-    }
-    h1 { margin: 0; font-size: 20px; font-weight: 900; color: var(--ink-d); line-height: 1.2; }
-    h2 { margin: 0; font-size: 18px; font-weight: 900; color: var(--ink-d); }
-    .day-pill-hdr { background: #f0f9ff; border: 2px solid #7dd3fc; border-radius: 999px; padding: 4px 11px; font-size: 13px; font-weight: 800; color: #0369a1; white-space: nowrap; }
-    .score-pill { background: #ecfdf5; border: 2px solid #6ee7b7; border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 800; color: #047857; white-space: nowrap; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; background:#fff; border:3px solid #bae6fd; border-radius:24px; padding:10px 16px; box-shadow:0 5px 0 #e0f2fe,0 10px 24px rgba(14,165,233,0.12); }
+    .brand-row { display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+    .brand-badge { width:44px; height:44px; border-radius:14px; display:grid; place-items:center; font-size:24px; background:linear-gradient(135deg,#fbbf24,#fb923c); box-shadow:0 3px 0 #d97706; }
+    h1 { margin:0; font-size:20px; font-weight:900; color:var(--ink-d); line-height:1.2; }
+    h2 { margin:0; font-size:17px; font-weight:900; color:var(--ink-d); }
+    .pill-sky { background:#f0f9ff; border:2px solid #7dd3fc; border-radius:999px; padding:4px 11px; font-size:13px; font-weight:800; color:#0369a1; white-space:nowrap; }
+    .pill-amber { background:#fffbeb; border:2px solid #fcd34d; border-radius:999px; padding:4px 11px; font-size:13px; font-weight:800; color:#b45309; white-space:nowrap; }
+    .pill-mint { background:#ecfdf5; border:2px solid #6ee7b7; border-radius:999px; padding:4px 12px; font-size:13px; font-weight:800; color:#047857; white-space:nowrap; }
+    .pill-coral { background:#fff1f2; border:2px solid #fda4af; border-radius:999px; padding:4px 11px; font-size:13px; font-weight:800; color:#be123c; white-space:nowrap; }
 
-    .medal-hud {
-      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-      background: linear-gradient(90deg, #fffbeb, #fff7ed);
-      border: 2.5px solid #fcd34d; border-radius: 18px; padding: 5px 12px;
-      cursor: pointer; transition: transform .12s;
-    }
-    .medal-hud:hover { transform: translateY(-1px); }
-    .medal-countdown { padding: 4px 11px; border-radius: 999px; border: 2px solid #f59e0b; background: #fef3c7; color: #92400e; font-size: 12px; font-weight: 900; white-space: nowrap; }
-    .medal-countdown.ready { background: linear-gradient(180deg, #fb7185, #f43f5e); color: #fff; border-color: #e11d48; box-shadow: 0 2px 0 #be123c; animation: readyPulse 1.15s infinite ease-in-out; }
-    .medal-chip { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 999px; padding: 2px 8px; font-size: 12px; font-weight: 800; color: #64748b; }
-    .medal-chip.unlocked { background: #fefce8; border-color: #f59e0b; color: #92400e; box-shadow: 0 2px 0 #fde68a; }
-    .mute-btn { width: 38px; height: 38px; border-radius: 12px; border: 2.5px solid #cbd5e1; background: #f8fafc; box-shadow: 0 3px 0 #cbd5e1; font-size: 17px; display: grid; place-items: center; }
-    .mute-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #cbd5e1; }
+    .medal-hud { display:flex; align-items:center; gap:8px; flex-wrap:wrap; background:linear-gradient(90deg,#fffbeb,#fff7ed); border:2.5px solid #fcd34d; border-radius:18px; padding:5px 12px; cursor:pointer; }
+    .medal-countdown { padding:4px 11px; border-radius:999px; border:2px solid #f59e0b; background:#fef3c7; color:#92400e; font-size:12px; font-weight:900; white-space:nowrap; }
+    .medal-countdown.ready { background:linear-gradient(180deg,#fb7185,#f43f5e); color:#fff; border-color:#e11d48; box-shadow:0 2px 0 #be123c; animation:readyPulse 1.15s infinite ease-in-out; }
+    .medal-chip { background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:999px; padding:2px 8px; font-size:12px; font-weight:800; color:#64748b; }
+    .medal-chip.unlocked { background:#fefce8; border-color:#f59e0b; color:#92400e; box-shadow:0 2px 0 #fde68a; }
+    .mute-btn { width:38px; height:38px; border-radius:12px; border:2.5px solid #cbd5e1; background:#f8fafc; box-shadow:0 3px 0 #cbd5e1; font-size:17px; display:grid; place-items:center; }
 
-    .mode-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    .mode-btn {
-      border: 2.5px solid #e2e8f0; background: #ffffff; color: #334155;
-      border-radius: 16px; padding: 10px 8px; font-size: 14px; font-weight: 900;
-      box-shadow: 0 4px 0 #cbd5e1; transition: all .12s; white-space: nowrap;
-      display: flex; align-items: center; justify-content: center; gap: 6px;
-    }
-    .mode-btn:hover { transform: translateY(-2px); border-color: #7dd3fc; background: #f0f9ff; }
-    .mode-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #cbd5e1; }
-    .mode-btn.active { background: linear-gradient(180deg, #38bdf8, #0ea5e9); color: #ffffff; border-color: #0284c7; box-shadow: 0 4px 0 #0369a1; }
+    .mode-strip { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+    .mode-btn { border:2.5px solid #e2e8f0; background:#fff; color:#334155; border-radius:16px; padding:10px 8px; font-size:14px; font-weight:900; box-shadow:0 4px 0 #cbd5e1; transition:all .12s; white-space:nowrap; display:flex; align-items:center; justify-content:center; gap:6px; }
+    .mode-btn:hover { transform:translateY(-2px); border-color:#7dd3fc; background:#f0f9ff; }
+    .mode-btn:active { transform:translateY(3px); box-shadow:0 1px 0 #cbd5e1; }
+    .mode-btn.active { background:linear-gradient(180deg,#38bdf8,#0ea5e9); color:#fff; border-color:#0284c7; box-shadow:0 4px 0 #0369a1; }
 
-    .stage-card {
-      background: #ffffff; border: 3px solid #e0f2fe; border-radius: 26px;
-      padding: 18px 20px; box-shadow: 0 8px 0 #bae6fd, 0 16px 36px rgba(15,23,42,0.08);
-      display: flex; flex-direction: column; gap: 14px;
-    }
-    .topo-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 16px; align-items: start; }
+    .stage-card { background:#fff; border:3px solid #e0f2fe; border-radius:26px; padding:18px 20px; box-shadow:0 8px 0 #bae6fd,0 16px 36px rgba(15,23,42,0.08); display:flex; flex-direction:column; gap:14px; }
+    .topo-grid { display:grid; grid-template-columns:7fr 5fr; gap:16px; align-items:start; }
 
-    .toy-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      padding: 7px 13px; border-radius: 12px; border: 2px solid #cbd5e1;
-      background: #ffffff; color: #334155; font-size: 13px; font-weight: 800;
-      box-shadow: 0 3px 0 #cbd5e1; transition: all .12s; white-space: nowrap;
-    }
-    .toy-btn:hover:not(:disabled) { transform: translateY(-1px); border-color: #7dd3fc; background: #f0f9ff; }
-    .toy-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #cbd5e1; }
-    .toy-btn:disabled { opacity: 0.42; cursor: not-allowed; }
-    .toy-btn.sky { background: linear-gradient(180deg, #38bdf8, #0ea5e9); color: #fff; border-color: #0284c7; box-shadow: 0 3px 0 #0369a1; }
-    .toy-btn.mint { background: linear-gradient(180deg, #34d399, #10b981); color: #fff; border-color: #059669; box-shadow: 0 3px 0 #047857; }
-    .toy-btn.coral { background: linear-gradient(180deg, #fb7185, #f43f5e); color: #fff; border-color: #e11d48; box-shadow: 0 3px 0 #be123c; }
-    .toy-btn.amber { background: linear-gradient(180deg, #fde047, #f59e0b); color: #451a03; border-color: #d97706; box-shadow: 0 3px 0 #b45309; }
-    .toy-btn.violet { background: linear-gradient(180deg, #a78bfa, #8b5cf6); color: #fff; border-color: #7c3aed; box-shadow: 0 3px 0 #6d28d9; }
+    .toy-btn { display:inline-flex; align-items:center; justify-content:center; gap:5px; padding:7px 13px; border-radius:12px; border:2px solid #cbd5e1; background:#fff; color:#334155; font-size:13px; font-weight:800; box-shadow:0 3px 0 #cbd5e1; transition:all .12s; white-space:nowrap; }
+    .toy-btn:hover:not(:disabled) { transform:translateY(-1px); border-color:#7dd3fc; background:#f0f9ff; }
+    .toy-btn:active:not(:disabled) { transform:translateY(2px); box-shadow:0 1px 0 #cbd5e1; }
+    .toy-btn:disabled { opacity:0.42; cursor:not-allowed; }
+    .toy-btn.sky { background:linear-gradient(180deg,#38bdf8,#0ea5e9); color:#fff; border-color:#0284c7; box-shadow:0 3px 0 #0369a1; }
+    .toy-btn.mint { background:linear-gradient(180deg,#34d399,#10b981); color:#fff; border-color:#059669; box-shadow:0 3px 0 #047857; }
+    .toy-btn.coral { background:linear-gradient(180deg,#fb7185,#f43f5e); color:#fff; border-color:#e11d48; box-shadow:0 3px 0 #be123c; }
+    .toy-btn.amber { background:linear-gradient(180deg,#fde047,#f59e0b); color:#451a03; border-color:#d97706; box-shadow:0 3px 0 #b45309; }
+    .toy-btn.violet { background:linear-gradient(180deg,#a78bfa,#8b5cf6); color:#fff; border-color:#7c3aed; box-shadow:0 3px 0 #6d28d9; }
 
-    .btn-listen {
-      display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px;
-      border: 2px solid #d97706; background: linear-gradient(180deg, #fde047, #f59e0b); color: #451a03;
-      font-size: 13px; font-weight: 900; box-shadow: 0 3px 0 #b45309; white-space: nowrap;
-    }
-    .btn-listen:active { transform: translateY(2px); box-shadow: 0 1px 0 #b45309; }
-    .btn-listen.speaking { animation: speakPulse .9s infinite ease-in-out; }
-    .wave { display: inline-flex; gap: 2.5px; align-items: center; height: 14px; }
-    .wave i { display: block; width: 3px; height: 6px; border-radius: 2px; background: #451a03; }
-    .btn-listen.speaking .wave i:nth-child(1) { animation: bar 0.5s infinite alternate; }
-    .btn-listen.speaking .wave i:nth-child(2) { animation: bar 0.5s 0.15s infinite alternate; }
-    .btn-listen.speaking .wave i:nth-child(3) { animation: bar 0.5s 0.3s infinite alternate; }
+    .btn-listen { display:inline-flex; align-items:center; gap:6px; padding:6px 14px; border-radius:999px; border:2px solid #d97706; background:linear-gradient(180deg,#fde047,#f59e0b); color:#451a03; font-size:13px; font-weight:900; box-shadow:0 3px 0 #b45309; white-space:nowrap; }
+    .btn-listen.speaking { animation:speakPulse .9s infinite ease-in-out; }
+    .wave { display:inline-flex; gap:2.5px; align-items:center; height:14px; }
+    .wave i { display:block; width:3px; height:6px; border-radius:2px; background:#451a03; }
+    .btn-listen.speaking .wave i:nth-child(1) { animation:bar .5s infinite alternate; }
+    .btn-listen.speaking .wave i:nth-child(2) { animation:bar .5s .15s infinite alternate; }
+    .btn-listen.speaking .wave i:nth-child(3) { animation:bar .5s .3s infinite alternate; }
 
-    .tree-scroll { overflow-x: auto; }
-    .desktop-tree { position: relative; min-width: 580px; padding: 6px 0; }
-    #tree-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
-    .tree-cols { position: relative; z-index: 1; display: grid; grid-template-columns: 3fr 4fr 5fr; gap: 18px; align-items: center; }
-    .col-stack { display: flex; flex-direction: column; gap: 10px; }
-    .col-stack.stages { gap: 16px; }
-    .col-stack.leaves { gap: 8px; }
-    .tree-node { width: 100%; text-align: left; border-radius: 14px; padding: 10px 12px; cursor: pointer; transition: transform .14s, box-shadow .14s; border: 2.5px solid #cbd5e1; background: #fff; color: var(--ink); }
-    .tree-node:hover { transform: translateY(-2px); }
-    .tree-node:active { transform: translateY(2px); }
-    .tree-node.active-glow { box-shadow: 0 0 0 4px rgba(14,165,233,0.25), 0 5px 0 #0284c7 !important; transform: translateY(-2px); }
-    .tree-node.leaf { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 8px 11px; font-size: 12px; font-weight: 800; }
+    .tree-scroll { overflow-x:auto; }
+    .desktop-tree { position:relative; min-width:580px; padding:6px 0; }
+    #tree-svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; }
+    .tree-cols { position:relative; z-index:1; display:grid; grid-template-columns:3fr 4fr 5fr; gap:18px; align-items:center; }
+    .col-stack { display:flex; flex-direction:column; gap:10px; }
+    .col-stack.stages { gap:16px; }
+    .col-stack.leaves { gap:8px; }
+    .tree-node { width:100%; text-align:left; border-radius:14px; padding:10px 12px; cursor:pointer; transition:transform .14s,box-shadow .14s; border:2.5px solid #cbd5e1; background:#fff; color:var(--ink); }
+    .tree-node:hover { transform:translateY(-2px); }
+    .tree-node.active-glow { box-shadow:0 0 0 4px rgba(14,165,233,0.28),0 5px 0 #0284c7 !important; transform:translateY(-2px); }
+    .tree-node.leaf { display:flex; justify-content:space-between; align-items:center; gap:6px; padding:8px 11px; font-size:12px; font-weight:800; }
 
-    .mobile-tree { display: none; }
-    .mobile-branch { position: relative; padding-left: 16px; border-left: 3px solid #bae6fd; margin-left: 8px; margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
+    .mobile-tree { display:none; }
+    .mobile-branch { padding-left:16px; border-left:3px solid #bae6fd; margin-left:8px; margin-top:8px; display:flex; flex-direction:column; gap:8px; }
+    .detail-sticky { position:sticky; top:14px; }
 
-    .detail-sticky { position: sticky; top: 14px; }
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .four-col { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .five-col { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .three-col { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+    .four-col { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+    .five-col { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; }
 
-    .pcard {
-      display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
-      width: 38px; height: 52px; border-radius: 8px; background: #fff;
-      border: 2px solid #cbd5e1; box-shadow: 0 3px 0 #e2e8f0;
-      font-weight: 900; line-height: 1.05; transition: all .2s ease;
-    }
-    .pcard.red { color: #e11d48; }
-    .pcard.black { color: #0f172a; }
-    .pcard .rank { font-size: 14px; }
-    .pcard .suit { font-size: 13px; }
-    .pcard.win { border-color: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,0.3), 0 4px 0 #059669; transform: translateY(-2px); }
-    .pcard.highlight { border-color: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,0.35), 0 4px 0 #d97706; transform: translateY(-2px); }
-    .pcard.lose { border-color: #fb7185; opacity: 0.72; }
-    .pcard.dim { opacity: 0.42; transform: scale(0.94); }
+    .pcard { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; width:46px; height:64px; border-radius:10px; background:#fff; border:2px solid #cbd5e1; box-shadow:0 3px 0 #cbd5e1,0 5px 10px rgba(15,23,42,0.14); font-weight:900; line-height:1.05; transition:all .15s; padding:0; user-select:none; }
+    .pcard.sm { width:38px; height:52px; border-radius:8px; }
+    .pcard.xs { width:32px; height:44px; border-radius:6px; }
+    .pcard.red { color:#e11d48; }
+    .pcard.black { color:#0f172a; }
+    .pcard .rank { font-size:16px; }
+    .pcard .suit { font-size:15px; }
+    .pcard.sm .rank { font-size:14px; }
+    .pcard.sm .suit { font-size:13px; }
+    .pcard.xs .rank { font-size:12px; }
+    .pcard.xs .suit { font-size:12px; }
+    .pcard.back { background:linear-gradient(135deg,#0284c7,#38bdf8); border-color:#e0f2fe; color:#fff; font-size:14px; }
+    .pcard.playable { cursor:pointer; border-color:#fbbf24; box-shadow:0 0 0 3px rgba(251,191,36,0.4),0 4px 0 #d97706; }
+    .pcard.playable:hover { transform:translateY(-7px) scale(1.05); }
+    .pcard.locked { opacity:0.45; cursor:not-allowed; }
+    .pcard.win { border-color:#10b981; box-shadow:0 0 0 3px rgba(16,185,129,0.35),0 4px 0 #059669; transform:translateY(-3px); }
+    .pcard.highlight { border-color:#f59e0b; box-shadow:0 0 0 3px rgba(245,158,11,0.35),0 4px 0 #d97706; transform:translateY(-3px); }
+    .pcard.lose { border-color:#fb7185; opacity:0.72; }
+    .pcard.dim { opacity:0.42; transform:scale(0.94); }
 
-    .felt-table { background: linear-gradient(145deg, #16a34a, #15803d); border: 3px solid #166534; border-radius: 16px; color: #f0fdf4; padding: 12px; box-shadow: 0 4px 0 #14532d; }
-    .felt-col { background: rgba(0,0,0,0.16); border-radius: 10px; padding: 6px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-    .felt-col.trump { background: rgba(251,191,36,0.25); outline: 2px solid #fde047; }
+    .felt-table { background:radial-gradient(circle at center,#1e7d3c 0%,#14532d 100%); border:4px solid #166534; border-radius:24px; color:#f0fdf4; padding:16px; box-shadow:inset 0 2px 16px rgba(0,0,0,0.22),0 6px 0 #14532d; display:flex; flex-direction:column; gap:12px; }
+    .hand-zone { border-radius:16px; padding:10px; text-align:center; background:rgba(0,0,0,0.12); transition:all .2s; }
+    .hand-zone.active { background:rgba(251,191,36,0.2); box-shadow:0 0 0 2.5px #fde047; }
+    .mid-row { display:grid; grid-template-columns:3fr 6fr 3fr; gap:10px; align-items:center; }
+    .trick-center { background:rgba(0,0,0,0.18); border:2px dashed rgba(253,224,71,0.45); border-radius:18px; min-height:152px; padding:10px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; }
+    .trick-grid { display:grid; grid-template-columns:1fr 1fr 1fr; align-items:center; justify-items:center; width:100%; max-width:250px; gap:6px; }
+    .cards-wrap { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; }
+    .cards-wrap.tight { gap:4px; }
 
-    .mascot-box { transition: transform .2s; flex-shrink: 0; }
-    .mascot-box.happy { animation: bounce .55s ease; }
-    .mascot-box.wiggle { animation: wiggle .42s ease; }
+    .mascot-box { transition:transform .2s; flex-shrink:0; }
+    .mascot-box.happy { animation:bounce .55s ease; }
+    .mascot-box.wiggle { animation:wiggle .42s ease; }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.45); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; z-index: 120; padding: 16px; }
-    .modal-backdrop.open { display: flex; }
-    .medal-modal { width: min(640px, 96vw); background: #fff; border: 4px solid #fbbf24; border-radius: 28px; padding: 20px 22px 24px; box-shadow: 0 10px 0 #fde68a, 0 24px 52px rgba(15,23,42,0.24); text-align: center; animation: popIn .28s ease; }
-    .prize-card { border-radius: 20px; padding: 14px 10px; background: #fefce8; border: 3px solid #fde68a; box-shadow: 0 5px 0 #fef08a; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-    .prize-card.locked { opacity: 0.55; background: #f8fafc; border-color: #cbd5e1; box-shadow: 0 4px 0 #e2e8f0; }
-    .prize-card.unlocked { border-color: #10b981; background: linear-gradient(160deg, #ecfdf5, #fef9c3); box-shadow: 0 6px 0 #6ee7b7; }
+    .modal-backdrop { position:fixed; inset:0; background:rgba(15,23,42,0.45); backdrop-filter:blur(3px); display:none; align-items:center; justify-content:center; z-index:120; padding:16px; }
+    .modal-backdrop.open { display:flex; }
+    .medal-modal { width:min(640px,96vw); background:#fff; border:4px solid #fbbf24; border-radius:28px; padding:20px 22px 24px; box-shadow:0 10px 0 #fde68a,0 24px 52px rgba(15,23,42,0.24); text-align:center; animation:popIn .28s ease; }
+    .prize-card { border-radius:20px; padding:14px 10px; background:#fefce8; border:3px solid #fde68a; box-shadow:0 5px 0 #fef08a; display:flex; flex-direction:column; align-items:center; gap:6px; }
+    .prize-card.locked { opacity:0.55; background:#f8fafc; border-color:#cbd5e1; box-shadow:0 4px 0 #e2e8f0; }
+    .prize-card.unlocked { border-color:#10b981; background:linear-gradient(160deg,#ecfdf5,#fef9c3); box-shadow:0 6px 0 #6ee7b7; }
 
-    .drawer-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.45); z-index: 40; }
-    .quiz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .quiz-opt { width: 100%; text-align: left; padding: 8px 12px; border-radius: 10px; border: 2px solid #cbd5e1; background: #fff; font-size: 13px; font-weight: 700; color: var(--ink); }
-    .quiz-opt:hover { border-color: #38bdf8; }
-    .quiz-opt.right { background: #d1fae5; border-color: #059669; color: #065f46; font-weight: 900; }
-    .quiz-opt.wrong { background: #ffe4e6; border-color: #e11d48; color: #9f1239; font-weight: 900; }
+    .drawer-backdrop { position:fixed; inset:0; background:rgba(15,23,42,0.45); z-index:40; }
+    .quiz-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .quiz-opt { width:100%; text-align:left; padding:8px 12px; border-radius:10px; border:2px solid #cbd5e1; background:#fff; font-size:13px; font-weight:700; color:var(--ink); }
+    .quiz-opt:hover { border-color:#38bdf8; }
+    .quiz-opt.right { background:#d1fae5; border-color:#059669; color:#065f46; font-weight:900; }
+    .quiz-opt.wrong { background:#ffe4e6; border-color:#e11d48; color:#9f1239; font-weight:900; }
 
-    .confetti { position: fixed; width: 10px; height: 10px; border-radius: 3px; pointer-events: none; z-index: 200; animation: fall 1.2s ease-out forwards; }
+    .confetti { position:fixed; width:10px; height:10px; border-radius:3px; pointer-events:none; z-index:200; animation:fall 1.2s ease-out forwards; }
     @keyframes readyPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.045)} }
     @keyframes speakPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
     @keyframes bar { from{height:5px} to{height:14px} }
@@ -175,21 +142,20 @@
     @keyframes fall { 0%{transform:translateY(-20px) rotate(0deg);opacity:1} 100%{transform:translateY(220px) rotate(420deg);opacity:0} }
 
     @media (max-width: 900px) {
-      .topo-grid { grid-template-columns: 1fr; }
-      .five-col { grid-template-columns: 1fr 1fr; }
-      .quiz-grid { grid-template-columns: 1fr; }
-      .detail-sticky { position: static; }
+      .topo-grid, .mid-row, .quiz-grid { grid-template-columns:1fr; }
+      .five-col { grid-template-columns:1fr 1fr; }
+      .detail-sticky { position:static; }
     }
     @media (max-width: 767px) {
-      .mode-strip { grid-template-columns: repeat(2, 1fr); }
-      .desktop-tree { display: none; }
-      .mobile-tree { display: block; }
-      .two-col, .five-col { grid-template-columns: 1fr; }
-      .hide-mobile { display: none; }
-      .drawer-open { position: fixed; inset: 12px; z-index: 50; overflow-y: auto; }
-      .mobile-only { display: inline-flex; }
+      .mode-strip { grid-template-columns:repeat(2,1fr); }
+      .desktop-tree { display:none; }
+      .mobile-tree { display:block; }
+      .two-col, .five-col { grid-template-columns:1fr; }
+      .hide-mobile { display:none; }
+      .drawer-open { position:fixed; inset:12px; z-index:50; overflow-y:auto; }
+      .mobile-only { display:inline-flex; }
     }
-    @media (min-width: 768px) { .mobile-only { display: none !important; } }
+    @media (min-width: 768px) { .mobile-only { display:none !important; } }
   </style>
 </head>
 <body>
@@ -199,10 +165,11 @@
         <div class="brand-badge">🃏</div>
         <div>
           <h1>桥牌骑士</h1>
-          <div style="font-size:12px;font-weight:700;color:var(--muted);">三年级快乐闯关图谱 · 离线版</div>
+          <div style="font-size:12px;font-weight:700;color:var(--muted);">一级考级冲刺 · 6张部分牌局专练</div>
         </div>
-        <span class="day-pill-hdr" id="node-progress-pill">🌳 0/10 知识点</span>
-        <span class="score-pill">⭐ <span id="star-count">0</span></span>
+        <span class="pill-sky" id="node-progress-pill">🌳 0/9 知识点</span>
+        <span class="pill-amber" id="deal-progress-pill">🃏 0/5 满分局</span>
+        <span class="pill-mint">⭐ <span id="star-count">0</span></span>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <div class="medal-hud" id="medal-hud" role="button" tabindex="0">
@@ -215,40 +182,38 @@
 
     <nav class="mode-strip" aria-label="功能切换">
       <button data-tab="topology" class="mode-btn active">🌳 知识寻宝图</button>
-      <button data-tab="plan" class="mode-btn">📅 一日闯关计划</button>
-      <button data-tab="quiz" class="mode-btn">🎯 8题大挑战</button>
+      <button data-tab="practice" class="mode-btn">🃏 6张牌实战桌</button>
+      <button data-tab="quiz" class="mode-btn">🎯 一级考级8题</button>
       <button data-tab="chant" class="mode-btn">🎵 通关口诀歌</button>
     </nav>
 
+    <!-- TAB 1: Topology -->
     <main id="view-topology" class="tab-view">
       <div class="topo-grid">
         <section class="stage-card tree-scroll">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-bottom:10px;border-bottom:2px dashed #bae6fd;">
             <div style="display:flex;align-items:center;gap:8px;">
-              <strong>🗺️ 树状知识拓扑</strong>
-              <span style="font-size:12px;font-weight:800;color:#0284c7;background:#f0f9ff;border:1.5px solid #7dd3fc;border-radius:999px;padding:2px 10px;">点一点 · 玩一玩</span>
+              <strong>🗺️ 一级考级知识树</strong>
+              <span style="font-size:12px;font-weight:800;color:#0284c7;background:#f0f9ff;border:1.5px solid #7dd3fc;border-radius:999px;padding:2px 10px;">无叫牌 · 重出牌技巧</span>
             </div>
             <div style="font-size:12px;font-weight:700;color:var(--muted);display:flex;gap:10px;">
-              <span>● 当前路径</span>
-              <span style="color:#059669;">⭐ 已掌握</span>
+              <span>● 当前路径</span><span style="color:#059669;">⭐ 已掌握</span>
             </div>
           </div>
-
           <div id="desktop-tree-wrap" class="desktop-tree">
             <svg id="tree-svg"></svg>
             <div class="tree-cols">
               <div>
                 <button id="node-btn-root" data-node="root" class="tree-node active-glow" style="background:#fefce8;border-color:#f59e0b;box-shadow:0 5px 0 #fde68a;">
-                  <div style="font-size:12px;font-weight:900;color:#d97706;margin-bottom:4px;">🎯 通关总纲</div>
-                  <div style="font-size:14px;font-weight:900;">三年级迷你桥牌通关地图</div>
-                  <div style="margin-top:6px;display:inline-block;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:12px;font-weight:800;">4 关 · 10 宝藏</div>
+                  <div style="font-size:12px;font-weight:900;color:#d97706;margin-bottom:4px;">🎯 一级总纲</div>
+                  <div style="font-size:14px;font-weight:900;">一级桥牌考级通关地图</div>
+                  <div style="margin-top:6px;display:inline-block;padding:2px 8px;border-radius:999px;background:#fef3c7;color:#92400e;font-size:12px;font-weight:800;">四大铁律 · 9 核心</div>
                 </button>
               </div>
               <div id="desktop-stages-col" class="col-stack stages"></div>
               <div id="desktop-leaves-col" class="col-stack leaves"></div>
             </div>
           </div>
-
           <div id="mobile-tree-wrap" class="mobile-tree"></div>
         </section>
 
@@ -259,37 +224,39 @@
       </div>
     </main>
 
-    <section id="view-plan" class="tab-view hidden">
+    <!-- TAB 2: Playable 6-Card Practice Table -->
+    <section id="view-practice" class="tab-view hidden">
       <div class="stage-card">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;border-bottom:2px dashed #bae6fd;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;border-bottom:2px dashed #fde68a;">
           <div>
-            <h2>📅 一日集中闯关计划（每勾 1 关 +1 ⭐）</h2>
-            <div style="font-size:13px;font-weight:700;color:var(--muted);">专为三年级注意力设计，每次 20–25 分钟，劳逸结合！</div>
+            <h2>🃏 6张牌部分牌局实战桌（每通关满分 +3 ⭐）</h2>
+            <div style="font-size:13px;font-weight:700;color:var(--muted);">100% 还原今晚一级考级 6 张局形式！你同时操控南家 (S) 和明手北家 (N)，点击高亮牌一墩一墩打完！</div>
           </div>
-          <div style="display:flex;gap:8px;align-items:center;">
-            <span id="plan-progress-pill" class="day-pill-hdr">0 / 7 关</span>
-            <button id="plan-reset-btn" class="toy-btn" type="button">重置打卡</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="btn-toggle-open" class="toy-btn amber" type="button">👀 明牌练习（看四家）</button>
+            <button id="btn-deal-reset" class="toy-btn" type="button">🔄 重打这副</button>
           </div>
         </div>
-        <div style="width:100%;height:12px;border-radius:999px;background:#e2e8f0;overflow:hidden;border:1px solid #cbd5e1;">
-          <div id="plan-progress-bar" style="height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#38bdf8,#10b981);transition:width .3s;"></div>
-        </div>
-        <div id="plan-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+        <div id="deal-selector" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+        <div id="deal-mission" style="padding:12px;border-radius:16px;background:#fefce8;border:2px solid #fde68a;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;"></div>
+        <div id="practice-table" class="felt-table"></div>
+        <div id="deal-feedback" style="padding:12px;border-radius:16px;border:2px solid #7dd3fc;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-weight:800;"></div>
       </div>
     </section>
 
+    <!-- TAB 3: Level 1 8-Question Exam Quiz -->
     <section id="view-quiz" class="tab-view hidden">
       <div class="stage-card">
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-bottom:10px;border-bottom:2px dashed #fde68a;">
           <div style="display:flex;align-items:center;gap:10px;">
             <div id="quiz-mascot" class="mascot-box"></div>
             <div>
-              <h2>🎯 通关验收 8 题大挑战</h2>
-              <div style="font-size:13px;font-weight:700;color:var(--muted);">答对 7 题及以上就会撒彩带庆祝哦！</div>
+              <h2>🎯 一级考级 8 题大挑战</h2>
+              <div style="font-size:13px;font-weight:700;color:var(--muted);">紧扣今晚无叫牌 6 张局规则：四大铁律、保底分数、飞牌判断与次级升级！</div>
             </div>
           </div>
           <div style="display:flex;gap:8px;align-items:center;">
-            <span id="quiz-score-pill" class="score-pill">得分：0 / 8</span>
+            <span id="quiz-score-pill" class="pill-mint">得分：0 / 8</span>
             <button id="quiz-reset-btn" class="toy-btn amber" type="button">🔄 重新挑战</button>
           </div>
         </div>
@@ -298,44 +265,45 @@
       </div>
     </section>
 
+    <!-- TAB 4: Chant + 4 Rules + Pitfalls -->
     <section id="view-chant" class="tab-view hidden" style="display:flex;flex-direction:column;gap:14px;">
       <div class="two-col" style="gap:14px;">
         <div class="stage-card" style="border-color:#fde68a;box-shadow:0 8px 0 #fef08a;">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-bottom:8px;border-bottom:2px dashed #fde68a;">
-            <h2 style="color:#92400e;">🎵 《迷你桥牌通关歌》</h2>
+            <h2 style="color:#92400e;">🎵 《一级桥牌通关歌》</h2>
             <button id="btn-read-chant" class="btn-listen" type="button"><span class="wave"><i></i><i></i><i></i></span> 听小骑士朗读</button>
           </div>
           <div style="background:#fefce8;border:2px solid #fde68a;border-radius:18px;padding:16px;font-size:15px;font-weight:800;line-height:2;">
-            八张做将七无将，明手摊牌左放将；<br />
-            不足二五选一阶，二五成局加六算。<br />
+            一级考级不叫牌，六张小局仔细排；<br />
+            顶级大牌先保底，绝不撞车绝不埋。<br />
             <hr style="border:none;border-top:2px dashed #fcd34d;margin:8px 0;" />
-            开打有将先清将，十三减我算余量，<br />
-            对手清光立刻停，切莫浪费自家将！<br />
+            技巧花色要早打，能赢则赢别发呆；<br />
+            次级大牌先发展，逼出大牌赢墩来！<br />
             <hr style="border:none;border-top:2px dashed #fcd34d;margin:8px 0;" />
-            顶级大牌防撞车，一手出大一手小；<br />
-            次级升级先逼大，张数够多才有效；<br />
+            飞牌看准敌大牌，从小向大飞出来；<br />
+            位置不对别硬飞，稳拿顶级最自在！<br />
             <hr style="border:none;border-top:2px dashed #fcd34d;margin:8px 0;" />
-            飞牌要从弱向强，位置对了就能赢；<br />
-            剩将留到最后打，超、平、宕来报战绩！
+            有将定约先清将，清光敌将立刻停；<br />
+            剩将留到最后收，步步稳赢拿满分！
           </div>
         </div>
         <div class="stage-card" style="border-color:#a7f3d0;box-shadow:0 8px 0 #d1fae5;">
-          <h2 style="color:#065f46;padding-bottom:8px;border-bottom:2px dashed #a7f3d0;">🧭 做庄黄金四步顺序</h2>
-          <div style="padding:12px;border-radius:16px;background:#f0f9ff;border:2px solid #bae6fd;"><strong>1. 有将时先清将</strong><div style="font-size:12px;color:#475569;font-weight:700;">算清 13 − 我方将牌总数，清光立刻停手。</div></div>
-          <div style="padding:12px;border-radius:16px;background:#ecfdf5;border:2px solid #a7f3d0;"><strong>2. 发展次级大牌 / 飞牌并兑现</strong><div style="font-size:12px;color:#475569;font-weight:700;">创造新赢墩后及时拿下。</div></div>
-          <div style="padding:12px;border-radius:16px;background:#fffbeb;border:2px solid #fde68a;"><strong>3. 兑现其他花色的顶级大牌</strong><div style="font-size:12px;color:#475569;font-weight:700;">一手出大、一手出小防撞车。</div></div>
-          <div style="padding:12px;border-radius:16px;background:#f5f3ff;border:2px solid #ddd6fe;"><strong>4. 剩余将牌赢墩放最后</strong><div style="font-size:12px;color:#475569;font-weight:700;">收尾稳拿最后几墩，再报战绩。</div></div>
+          <h2 style="color:#065f46;padding-bottom:8px;border-bottom:2px dashed #a7f3d0;">⭐ 老师今晚划出的四大出牌铁律</h2>
+          <div style="padding:12px;border-radius:16px;background:#f0f9ff;border:2px solid #bae6fd;"><strong>1. 避免大牌撞大牌</strong><div style="font-size:12px;color:#475569;font-weight:700;">一方出大、另一方出小，不浪费赢墩。</div></div>
+          <div style="padding:12px;border-radius:16px;background:#ecfdf5;border:2px solid #a7f3d0;"><strong>2. 有次级大牌 / 技巧花色要先发展</strong><div style="font-size:12px;color:#475569;font-weight:700;">能飞牌、能逼大升级的花色优先打，多拿赢墩。</div></div>
+          <div style="padding:12px;border-radius:16px;background:#fffbeb;border:2px solid #fde68a;"><strong>3. 把顶级大牌成功打出去变成赢墩</strong><div style="font-size:12px;color:#475569;font-weight:700;">保底得分线！低于保底赢墩可能 0 分。</div></div>
+          <div style="padding:12px;border-radius:16px;background:#f5f3ff;border:2px solid #ddd6fe;"><strong>4. 要能赢则赢（有将先清将）</strong><div style="font-size:12px;color:#475569;font-weight:700;">有赢墩机会坚决拿下；有将局先清光对手将牌。</div></div>
         </div>
       </div>
 
       <div class="stage-card" style="border-color:#fda4af;box-shadow:0 8px 0 #ffe4e6;">
-        <h2 style="color:#be123c;">⚠️ 5 大高频易错点（避坑红灯）</h2>
+        <h2 style="color:#be123c;">⚠️ 今晚考级 5 大避坑红灯</h2>
         <div class="five-col">
-          <div style="padding:12px;border-radius:16px;background:#fff1f2;border:2px solid #fda4af;"><div style="font-size:12px;font-weight:900;color:#be123c;">坑 ① 阶数当墩数</div><div style="font-size:12px;font-weight:700;color:#475569;">忘了 +6！4♠ 是 10 墩不是 4 墩。</div></div>
-          <div style="padding:12px;border-radius:16px;background:#fff1f2;border:2px solid #fda4af;"><div style="font-size:12px;font-weight:900;color:#be123c;">坑 ② 过度清将</div><div style="font-size:12px;font-weight:700;color:#475569;">对手没将了还出将，消耗己方将牌。</div></div>
-          <div style="padding:12px;border-radius:16px;background:#fff1f2;border:2px solid #fda4af;"><div style="font-size:12px;font-weight:900;color:#be123c;">坑 ③ 忘了先清将</div><div style="font-size:12px;font-weight:700;color:#475569;">直接升级或飞牌，结果被将吃。</div></div>
-          <div style="padding:12px;border-radius:16px;background:#fff1f2;border:2px solid #fda4af;"><div style="font-size:12px;font-weight:900;color:#be123c;">坑 ④ 撞车或垫掉</div><div style="font-size:12px;font-weight:700;color:#475569;">两人同出大牌，或捏着不出被迫垫掉。</div></div>
-          <div style="padding:12px;border-radius:16px;background:#fff1f2;border:2px solid #fda4af;"><div style="font-size:12px;font-weight:900;color:#be123c;">坑 ⑤ 飞牌出反了</div><div style="font-size:12px;font-weight:700;color:#475569;">从 AQ 先出，忘了从小牌向大牌出。</div></div>
+          <div style="padding:12px;border-radius:16px;background:#fff1f2;border:2px solid #fda4af;"><div style="font-size:12px;font-weight:900;color:#be123c;">坑 ① 顶级大牌没拿够</div><div style="font-size:12px;font-weight:700;color:#475569;">低于保底赢墩（如5墩）可能直接 0 分！</div></div>
+          <div style="padding:12px;border-radius:16px;background:#fff1f2;border:2px solid #fda4af;"><div style="font-size:12px;font-weight:900;color:#be123c;">坑 ② 盲目乱飞牌</div><div style="font-size:12px;font-weight:700;color:#475569;">真题② ♥K 在东家飞不中，直接拿 A 别硬飞！</div></div>
+          <div style="padding:12px;border-radius:16px;background:#fff1f2;border:2px solid #fda4af;"><div style="font-size:12px;font-weight:900;color:#be123c;">坑 ③ 忘了先打技巧花色</div><div style="font-size:12px;font-weight:700;color:#475569;">把好打的花色先出光，错过飞牌或升级！</div></div>
+          <div style="padding:12px;border-radius:16px;background:#fff1f2;border:2px solid #fda4af;"><div style="font-size:12px;font-weight:900;color:#be123c;">坑 ④ 搭档大牌撞车</div><div style="font-size:12px;font-weight:700;color:#475569;">♣Q 撞到 ♣AK，生生少赢 1 墩！</div></div>
+          <div style="padding:12px;border-radius:16px;background:#fff1f2;border:2px solid #fda4af;"><div style="font-size:12px;font-weight:900;color:#be123c;">坑 ⑤ 有将忘了清将</div><div style="font-size:12px;font-weight:700;color:#475569;">直接出边花大牌被对手小将牌将吃！</div></div>
         </div>
       </div>
     </section>
@@ -350,7 +318,7 @@
       <p style="margin:0 0 14px;font-size:14px;font-weight:700;color:#475569;" id="medal-sub"></p>
       <div class="three-col" id="medal-grid"></div>
       <div style="margin-top:14px;padding:10px;border-radius:14px;background:#fefce8;border:2px dashed #fbbf24;font-size:12px;font-weight:800;color:#92400e;">
-        💡 每点亮 1 个知识点得 +2 ⭐，每勾 1 关「一日计划」得 +1 ⭐！
+        💡 掌握 1 个知识点 +2 ⭐，打通 1 副满分 6 张实战局 +3 ⭐！
       </div>
     </div>
   </div>
@@ -364,7 +332,7 @@
       };
 
       let actx = null;
-      let muted = store.get("bridge_g3_off_muted", false);
+      let muted = store.get("bridge_l1_off_muted", false);
       function chime(kind) {
         if (muted) return;
         try {
@@ -412,8 +380,7 @@
       }
 
       function mascotSvg(mood, size) {
-        const s = size || 58;
-        const c = mood === "happy" ? "#34d399" : mood === "wiggle" ? "#fb923c" : "#60a5fa";
+        const s = size || 56, c = mood === "happy" ? "#34d399" : mood === "wiggle" ? "#fb923c" : "#60a5fa";
         const eyes = mood === "happy"
           ? `<path d="M38 56 Q44 48 50 56" stroke="#0f172a" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M70 56 Q76 48 82 56" stroke="#0f172a" stroke-width="4.5" fill="none" stroke-linecap="round"/>`
           : `<circle cx="44" cy="54" r="9" fill="#fff"/><circle cx="45" cy="54" r="4.5" fill="#0f172a"/><circle cx="47" cy="52" r="1.6" fill="#fff"/><circle cx="76" cy="54" r="9" fill="#fff"/><circle cx="77" cy="54" r="4.5" fill="#0f172a"/><circle cx="79" cy="52" r="1.6" fill="#fff"/>`;
@@ -426,78 +393,78 @@
       }
 
       const STAGES = [
-        { id: "stage1", badge: "阶段 ①", title: "选将与定约", bg: "#f0f9ff", border: "#7dd3fc", lip: "#bae6fd", text: "#0369a1", line: "#0ea5e9" },
-        { id: "stage2", badge: "阶段 ②", title: "开打先清将", bg: "#ecfdf5", border: "#6ee7b7", lip: "#a7f3d0", text: "#047857", line: "#10b981" },
-        { id: "stage3", badge: "阶段 ③", title: "赢墩三件宝", bg: "#fffbeb", border: "#fcd34d", lip: "#fde68a", text: "#b45309", line: "#f59e0b" },
-        { id: "stage4", badge: "阶段 ④", title: "收尾与结算", bg: "#f5f3ff", border: "#c4b5fd", lip: "#ddd6fe", text: "#6d28d9", line: "#8b5cf6" }
+        { id: "stage1", badge: "重点 ①", title: "保底得分：顶级大牌与铁律", bg: "#fffbeb", border: "#fcd34d", lip: "#fde68a", text: "#b45309", line: "#f59e0b" },
+        { id: "stage2", badge: "重点 ②", title: "多拿赢墩：升级与飞牌", bg: "#f0f9ff", border: "#7dd3fc", lip: "#bae6fd", text: "#0369a1", line: "#0ea5e9" },
+        { id: "stage3", badge: "重点 ③", title: "有将定约：选将与清将", bg: "#ecfdf5", border: "#6ee7b7", lip: "#a7f3d0", text: "#047857", line: "#10b981" },
+        { id: "stage4", badge: "拓展 ④", title: "迷你桥牌基础规则", bg: "#f5f3ff", border: "#c4b5fd", lip: "#ddd6fe", text: "#6d28d9", line: "#8b5cf6" }
       ];
       const SMAP = {}; STAGES.forEach(s => { SMAP[s.id] = s; });
-      const KIDS = { stage1: ["node_trump","node_contract","node_dummy"], stage2: ["node_draw_trump","node_no_overdraw"], stage3: ["node_top_honors","node_promotion","node_finesse"], stage4: ["node_order","node_review"] };
-      const CORE = ["node_trump","node_contract","node_dummy","node_draw_trump","node_no_overdraw","node_top_honors","node_promotion","node_finesse","node_order","node_review"];
-      const MEDALS = [{ id:"b", icon:"🥉", name:"铜牌骑士", req:3, desc:"掌握 3 个知识点" }, { id:"s", icon:"🥈", name:"银牌骑士", req:6, desc:"掌握 6 个知识点" }, { id:"g", icon:"👑", name:"金牌大师", req:10, desc:"掌握全部 10 个" }];
+      const KIDS = { stage1: ["node_top_honors","node_win_when_can"], stage2: ["node_promotion","node_finesse"], stage3: ["node_trump","node_draw_trump","node_no_overdraw"], stage4: ["node_contract","node_dummy"] };
+      const CORE = ["node_top_honors","node_win_when_can","node_promotion","node_finesse","node_trump","node_draw_trump","node_no_overdraw","node_contract","node_dummy"];
       const NAV = ["root", ...CORE];
+      const MEDALS = [{ id:"b", icon:"🥉", name:"铜牌骑士", req:3, desc:"掌握 3 个知识点" }, { id:"s", icon:"🥈", name:"银牌骑士", req:6, desc:"掌握 6 个知识点" }, { id:"g", icon:"👑", name:"金牌大师", req:9, desc:"掌握全部 9 个" }];
 
       const NODES = {
-        root: { id:"root", stageId:null, badge:"🎯 通关总纲", title:"三年级迷你桥牌通关地图", shortTitle:"通关地图", isCore:false, formulas:["主线：选将定约 → 先清将 → 赢墩三件宝 → 收尾报战绩","目标：拿满「阶数 + 6」墩！"], points:["按一副牌从开打到结束的真实顺序记忆。","点开左边 10 个宝藏都有互动实验室。","学完点右上角「打卡掌握」赚星星解锁勋章！"], pitfall:"别死记零散名词，打牌前先问自己处于哪一关！", mantra:"一选将定约，二清光敌将，三用三宝多拿墩，四收剩将报战绩。", widget:"root_overview" },
-        stage1: { id:"stage1", stageId:"stage1", badge:"阶段 ①", title:"开打前：选将与定约", shortTitle:"① 选将与定约", isCore:false, formulas:["联手 ≥ 8 张选将牌；≤ 7 张选 NT","目标墩数 = 阶数 + 6"], points:["明手报各花色张数，庄家算联手张数。","按点力（不足25 / 25以上）选定约。","首攻后明手规范摊牌。"], pitfall:"选将前先听明手报张数！", mantra:"八张做将七无将，不足二五选一阶，二五成局加六算。" },
-        stage2: { id:"stage2", stageId:"stage2", badge:"阶段 ②", title:"开打第一步：清将", shortTitle:"② 开打先清将", isCore:false, formulas:["对方总数 = 13 − 我方将牌总数","余数 = 对方总数 − 已跟出张数"], points:["有将时拿到出牌权先清将，防边花被将吃。","每轮盯紧对手各跟几张。","清光立刻停手不过度清将。"], pitfall:"对手 0 张了还出将浪费自己将牌！", mantra:"开打有将先清将，十三减我算余量，清光对手立刻停！" },
-        stage3: { id:"stage3", stageId:"stage3", badge:"阶段 ③", title:"赢墩三件宝", shortTitle:"③ 赢墩三件宝", isCore:false, formulas:["顶级大牌 · 次级升级 · 飞牌"], points:["顶级大牌一手大一手小防撞车。","次级大牌逼出对方大牌后剩牌升级。","飞牌借位置优势从小向大出。"], pitfall:"有将时升级或飞牌前必须先清光将牌！", mantra:"顶级防撞别垫掉，次级逼大数量够，飞牌位置要看准。" },
-        stage4: { id:"stage4", stageId:"stage4", badge:"阶段 ④", title:"收尾与战绩结算", shortTitle:"④ 收尾与结算", isCore:false, formulas:["正好 = make ｜ 超 = +几 ｜ 宕 = −几"], points:["按清将 → 升级/飞牌 → 其他大牌 → 剩将顺序收尾。","对照目标墩数正确报战绩。"], pitfall:"剩将留最后收尾最稳妥。", mantra:"剩将留到最后打，超、平、宕来报战绩！" },
-        node_trump: { id:"node_trump", stageId:"stage1", badge:"阶段 ① · 宝藏", title:"将牌与无将 (NT)", shortTitle:"将牌与无将 (NT)", isCore:true, formulas:["13 张里联手 8 张 → 对手只有 5 张","≥ 8 张选将牌；≤ 7 张选无将 NT"], points:["指定将牌后其余三门叫「边花」。","将吃：没同样边花时可出将牌赢墩。","垫牌（NT）：没同样花色只能垫牌，无权比大小。","明手报张数，庄家选将牌或 NT。"], pitfall:"联手 7 张以下别勉强选将！", mantra:"八张以上选将牌，七张以下选无将；有将可将吃，无将只能垫。", widget:"trump_compare" },
-        node_contract: { id:"node_contract", stageId:"stage1", badge:"阶段 ① · 宝藏", title:"迷你桥牌与定约", shortTitle:"迷你桥牌与定约", isCore:true, formulas:["定约 = 阶数 + 将牌；目标墩数 = 阶数 + 6","不足 25 点选 1 阶；25 点以上选 4♠ / 4♥ / 3NT"], points:["4♠ 承诺拿 10 墩。","正好 = make；超额 +几（超）；未完成 −几（宕/down）。"], pitfall:"别忘了 +6！", mantra:"不足二五选一阶，二五成局加六算；正好 make 超加宕减。", widget:"contract_calc" },
-        node_dummy: { id:"node_dummy", stageId:"stage1", badge:"阶段 ① · 宝藏", title:"首攻与明手摊牌", shortTitle:"首攻与明手摊牌", isCore:true, formulas:["单列竖排 · 从大到小 · 红黑相间 · 将牌靠边"], points:["等对手首攻后明手才摊牌。","将牌放明手最右（庄家看在最左）。"], pitfall:"别抢在首攻前摊牌！", mantra:"首攻之后再摊牌，从大到小红黑排，将牌放在明手右。", widget:"dummy_layout" },
-        node_draw_trump: { id:"node_draw_trump", stageId:"stage2", badge:"阶段 ② · 宝藏", title:"清将目的与算余数", shortTitle:"清将目的与算余数", isCore:true, formulas:["对方总数 = 13 − 我方将牌总数","每轮减对手跟出的将牌数"], points:["防边花大牌被对手将吃。","记清最初数 + 出过数 + 余数。"], pitfall:"忘了数对手每人各跟几张。", mantra:"十三减我算对手，每轮盯紧跟几张。", widget:"draw_trump_sim" },
-        node_no_overdraw: { id:"node_no_overdraw", stageId:"stage2", badge:"阶段 ② · 宝藏", title:"禁忌：不要过度清将", shortTitle:"禁忌：不要过度清将", isCore:true, formulas:["对手余数 = 0 → 立刻停手！"], points:["对手没将牌时再出将只会消耗己方将牌。","清光后安心兑现边花大牌。"], pitfall:"看到大将牌就忍不住一直出。", mantra:"对手清光立刻停，省下将牌威力大！", widget:"overdraw_compare" },
-        node_top_honors: { id:"node_top_honors", stageId:"stage3", badge:"阶段 ③ · 宝藏", title:"顶级大牌兑现", shortTitle:"顶级大牌兑现", isCore:true, formulas:["顶级数 ≤ 张数 → 赢墩 = 顶级数","顶级数 > 张数 → 赢墩 = 张数"], points:["A、AK、AKQ 从 A 连张。","舍不得出被迫垫掉就拿不到赢墩。","一手大一手小避免撞车。"], pitfall:"撞车或舍不得出导致垫掉。", mantra:"从 A 连张是顶级，一手出大一手小，及时兑现别垫掉。", widget:"clash_demo" },
-        node_promotion: { id:"node_promotion", stageId:"stage3", badge:"阶段 ③ · 宝藏", title:"次级大牌升级", shortTitle:"次级大牌升级", isCore:true, formulas:["① 对手无将牌 ② 次级数 > 缺顶级数 ③ 及时兑现"], points:["缺 A 有 KQ：1 张逼 A，1 张升级。","缺 AK 有 QJ10：2 张逼 AK，1 张升级。"], pitfall:"数量没超过缺的顶级数无法升级。", mantra:"先逼大牌再升级，敌无将牌数要多，升级之后快兑现。", widget:"promotion_demo" },
-        node_finesse: { id:"node_finesse", stageId:"stage3", badge:"阶段 ③ · 宝藏", title:"飞牌技巧", shortTitle:"飞牌技巧", isCore:true, formulas:["三要素：① 发现机会 ② 判大牌位置 ③ 从小向大出"], points:["N:♠AQ、S:♠73，从 S 出小牌；K 在西家即飞中。","有将先清光将牌防被将吃。"], pitfall:"不能从 AQ 大牌手先出！", mantra:"发现机会判位置，从小向大去飞牌；有将先清防将吃。", widget:"finesse_lab" },
-        node_order: { id:"node_order", stageId:"stage4", badge:"阶段 ④ · 宝藏", title:"做庄标准出牌顺序", shortTitle:"做庄出牌顺序", isCore:true, formulas:["先清将 → 升级/飞牌 → 兑现其他大牌 → 剩将最后"], points:["按四步稳稳收尾，不乱交控牌权。"], pitfall:"没清将就乱出边花小牌。", mantra:"一清将，二发展，三兑现，四剩将。", widget:"order_steps" },
-        node_review: { id:"node_review", stageId:"stage4", badge:"阶段 ④ · 宝藏", title:"复盘与战绩核对", shortTitle:"复盘与战绩核对", isCore:true, formulas:["差额 = 实际赢墩 − (阶数 + 6)"], points:["打完问三句：选将理由、清将是否清光、make/超/宕。"], pitfall:"只看输赢不复盘。", mantra:"打完一牌问三句，越打越稳越聪明！", widget:"review_cta" }
+        root: { id:"root", stageId:null, badge:"🎯 一级总纲", title:"一级桥牌考级通关地图", shortTitle:"一级总纲", isCore:false, formulas:["无叫牌！30副×6张部分牌局，单纯考察出牌规则与赢墩技巧","四大铁律：① 防撞车 ② 次级先发展 ③ 顶级必兑现 ④ 能赢则赢"], points:["至少要把顶级大牌成功兑现，低于保底可能直接 0 分！","有可以使用技巧（飞牌/升级）的花色要先打，争取更多赢墩。","先看懂 9 个核心点，再马上去「🃏 6张牌实战桌」亲手打老师 2 副原题！"], pitfall:"今晚一级不考叫牌！把精力集中在出牌铁律和 6 张局实战。", mantra:"一级考级不叫牌，防撞保底先打巧，能赢则赢争满分！", widget:"root_overview" },
+        stage1: { id:"stage1", stageId:"stage1", badge:"重点 ①", title:"保底得分：顶级大牌与铁律", shortTitle:"① 保底与铁律", isCore:false, formulas:["顶级大牌必须成功兑现（低于保底可能 0 分）","一方出大、另一方出小，能赢则赢"], points:["顶级大牌绝不能撞车或捏着垫掉。","既有顶级大牌又有技巧花色时，先打技巧花色。"], pitfall:"不飞牌能拿 5 墩的牌，撞车低于 5 墩就会 0 分！", mantra:"顶级大牌先保底，绝不撞车绝不埋！" },
+        stage2: { id:"stage2", stageId:"stage2", badge:"重点 ②", title:"多拿赢墩：升级与飞牌", shortTitle:"② 升级与飞牌", isCore:false, formulas:["次级先逼大再升级 · 飞牌先判位置再出手"], points:["真题① 方块飞西家 Q 一定飞中，6 墩全得！","真题② 红心 K 在东家飞不中，放弃飞红心直接拿 ♥A，转打黑桃 KQ 升级！"], pitfall:"不要盲目硬飞，先看清对方大牌位置！", mantra:"次级先逼再升级，飞牌看准再出手！" },
+        stage3: { id:"stage3", stageId:"stage3", badge:"重点 ③", title:"有将定约：选将与清将", shortTitle:"③ 选将与清将", isCore:false, formulas:["联手 ≥ 8 张选将牌，≤ 7 张选 NT","清光对手将牌立刻停手"], points:["有将牌局先清光对手将牌防被将吃。","清光对手将牌立刻停手，不要过度清将。"], pitfall:"有将局不清将直接打边花会被将吃！", mantra:"有将定约先清将，清光敌将立刻停！" },
+        stage4: { id:"stage4", stageId:"stage4", badge:"拓展 ④", title:"迷你桥牌基础规则", shortTitle:"④ 迷你桥牌拓展", isCore:false, formulas:["完整迷你桥牌：目标墩数 = 阶数 + 6（今晚一级无叫牌）"], points:["了解定约与 make/超/宕记分。","首攻后明手摊牌：单列、从大到小、红黑相间、将牌靠右。"], pitfall:"今晚一级无叫牌，作为基础规则了解即可。", mantra:"单列红黑从大排，将牌放在明手右。" },
+        node_top_honors: { id:"node_top_honors", stageId:"stage1", badge:"重点 ① · 必考", title:"顶级大牌与防撞车", shortTitle:"顶级大牌与防撞车", isCore:true, formulas:["顶级大牌数 ≤ 花色张数 → 赢墩 = 顶级大牌数","老师原题①：♣AK4 对 ♣Q86 必须稳赢 3 墩！"], points:["A、AK、AKQ 从 A 连张。","铁律 1：避免大牌撞大牌（一方出大、另一方出小）。","铁律 3：把顶级大牌成功打出去变成赢墩，别舍不得出被迫垫掉。","保底得分：至少顶级大牌要全兑现，低于保底可能 0 分。"], pitfall:"南出 ♣Q 时北千万别出 ♣A/♣K，必须跟小牌 ♣4！", mantra:"一方出大一方小，顶级大牌全兑现，绝不撞车不拿零！", widget:"clash_demo" },
+        node_win_when_can: { id:"node_win_when_can", stageId:"stage1", badge:"重点 ① · 必考", title:"能赢则赢与先打技巧花色", shortTitle:"能赢则赢 · 技巧先打", isCore:true, formulas:["铁律 2 + 4：有技巧的花色先打，要能赢则赢！","部分牌局同样以获得更多赢墩为目的！"], points:["先扫一眼两门花色：哪门纯顶级大牌，哪门需要飞牌或次级升级。","有技巧的花色优先打（真题①先飞方块，真题②先打黑桃次级）。","能赢下当前墩又不破坏牌型时果断能赢则赢！","严格遵守跟牌规则：有领出花色必须跟。"], pitfall:"别急着先把稳赢顶级大牌出光而错过飞牌/升级机会！", mantra:"技巧花色要先打，能赢则赢别犹豫，多赢一墩冲满分！", widget:"priority_guide" },
+        node_promotion: { id:"node_promotion", stageId:"stage2", badge:"重点 ② · 必考", title:"次级大牌先发展", shortTitle:"次级大牌先发展", isCore:true, formulas:["① 对手无将 ② 次级数 > 缺顶级数 ③ 及时兑现","老师原题②：♠KQ5 对 ♠876 先出 K 逼 A，Q 升级赢 1 墩！"], points:["缺 A 有 KQ：1 张逼 A，另 1 张升级拿 1 墩。","缺 AK 有 QJ10：2 张逼 AK，剩 1 张升级拿 1 墩。","铁律 2：有次级大牌要先发展！"], pitfall:"数量没超过缺的顶级大牌数（如缺 AK 只有 QJ）无法升级。", mantra:"有次级先发展，逼出大牌就升级，升完立刻兑现掉！", widget:"promotion_demo" },
+        node_finesse: { id:"node_finesse", stageId:"stage2", badge:"重点 ② · 必考", title:"飞牌技巧与识破飞不中", shortTitle:"飞牌与位置判断", isCore:true, formulas:["三要素：① 发现机会 ② 判大牌位置 ③ 从小牌向大牌出","真题① 飞西家 ♦Q 必中（6墩）；真题② 东家 ♥K 飞不中直接拿 ♥A"], points:["从小牌向大牌出牌，躲避或捉住对手大牌。","真题①：南出 ♦4 飞西家 ♦Q 一定飞中，6 墩全得！","真题②：♥K 在东家飞不中，放弃飞红心直接兑现 ♥A！","有将定约先清光将牌再飞牌。"], pitfall:"别从大牌手先出，也别在位置不对时硬飞！", mantra:"位置对了从小飞，位置错了直接拿；有将先清防将吃！", widget:"finesse_lab" },
+        node_trump: { id:"node_trump", stageId:"stage3", badge:"重点 ③ · 有将", title:"将牌、将吃与无将 (NT)", shortTitle:"将牌与无将 (NT)", isCore:true, formulas:["联手 ≥ 8 张选将牌；≤ 7 张选无将 NT"], points:["指定将牌后其余三门是边花。","有将缺门可将吃；无将缺门只能垫牌，无权比大小。"], pitfall:"NT 里任何缺门垫出的牌都赢不了墩！", mantra:"八张做将七无将，有将可将吃，无将只能垫。", widget:"trump_compare" },
+        node_draw_trump: { id:"node_draw_trump", stageId:"stage3", badge:"重点 ③ · 有将", title:"有将先清将与算余数", shortTitle:"清将与算余数", isCore:true, formulas:["对方总数 = 13 − 我方将牌总数，每轮减对手跟出数"], points:["防边花大牌被对手将吃，拿到出牌权先出将牌。","每轮数清楚对手跟出几张，算出余数。"], pitfall:"忘了数对手跟出几张将牌。", mantra:"有将拿到先清将，每轮盯紧算余量！", widget:"draw_trump_sim" },
+        node_no_overdraw: { id:"node_no_overdraw", stageId:"stage3", badge:"重点 ③ · 有将", title:"禁忌：不要过度清将", shortTitle:"不要过度清将", isCore:true, formulas:["对手余数 = 0 → 立刻停手！","顺序：清将 → 技巧升级/飞牌 → 其他大牌 → 剩将最后"], points:["对手已无将牌时再出将只会浪费己方将牌。","清光后立刻兑现边花，剩将留最后收尾。"], pitfall:"手里还有将牌就忍不住一直出。", mantra:"对手清光立刻停，剩将留到最后赢！", widget:"overdraw_compare" },
+        node_contract: { id:"node_contract", stageId:"stage4", badge:"拓展 ④ · 了解", title:"迷你桥牌定约与战绩", shortTitle:"定约与战绩（拓展）", isCore:true, formulas:["完整迷你桥牌：目标墩数 = 阶数 + 6（今晚一级无叫牌）","不足 25 点选 1 阶；25 点以上选 4♠ / 4♥ / 3NT"], points:["正好完成 = make，超额 +几，未完成 −几（宕/down）。"], pitfall:"今晚一级无叫牌，完整迷你桥牌一定记得 +6！", mantra:"迷你桥牌加六算，正好 make 超加宕减。", widget:"contract_calc" },
+        node_dummy: { id:"node_dummy", stageId:"stage4", badge:"拓展 ④ · 了解", title:"首攻与明手摊牌规范", shortTitle:"明手摊牌规范", isCore:true, formulas:["单列竖排 · 从大到小 · 红黑相间 · 将牌放明手最右（庄家最左）"], points:["首攻后明手再摊牌，红黑相间从大到小。"], pitfall:"别抢在首攻之前摊牌！", mantra:"首攻之后再摊牌，从大到小红黑排，将牌放在明手右。", widget:"dummy_layout" }
       };
 
-      const PLAN = [
-        { id:"s1", time:"上午 9:30–9:55", title:"第一关：定约与选将", dur:"25 分钟", tasks:["复习 ≥8 张选将、≤7 张选 NT 与点力分界线。","用真牌练习当明手报张数 + 规范摊牌。","随机报点力选定约并算目标墩数（阶数+6）。"], pass:"连续 5 次全对，摊牌无误。" },
-        { id:"s2", time:"上午 10:10–10:35", title:"第二关：顶级大牌与清将算术", dur:"25 分钟", tasks:["防撞车演练：一手大一手小并报赢墩数。","清将心算：13 − 我方将牌数。","模拟对手跟出 2/1/0 张，判断何时喊停。"], pass:"10 秒内完成 3 轮余数心算。" },
-        { id:"s3", time:"下午 14:30–14:55", title:"第三关：次级大牌升级", dur:"25 分钟", tasks:["摆出 KQ7、QJ106 逼出 A / AK。","设陷阱局（缺 AK 只有 QJ）让孩子判断。"], pass:"说出升级 3 条件并识别陷阱局。" },
-        { id:"s4", time:"下午 15:10–15:35", title:"第四关：飞牌大揭秘", dur:"25 分钟", tasks:["复原 N:♠AQ、S:♠73，对比 K 在西家与东家。","追问：有将定约飞牌前要先干嘛？"], pass:"说出飞牌三要素并演示从小向大。" },
-        { id:"s5", time:"傍晚 17:00–17:15", title:"第五关：复述 + 8题大挑战", dur:"15 分钟", tasks:["用知识寻宝图复述 4 大阶段。","完成「8题大挑战」订正错题。"], pass:"8 题至少答对 7 题。" },
-        { id:"s6", time:"晚间 19:30–20:10", title:"终极关：迷你桥牌实战闯关", dur:"40 分钟", tasks:["实战打 4–6 副迷你桥牌。","每副牌问三句：选将理由、清将是否清光、战绩如何。"], pass:"按黄金顺序完成并报对战绩。" },
-        { id:"s7", time:"睡前 5 分钟", title:"轻松收尾：通关歌打卡", dur:"5 分钟", tasks:["点击「听小骑士朗读」拍手念 2–3 遍。"], pass:"开心收官！" }
+      const RANK_VAL = { "2":2,"3":3,"4":4,"5":5,"6":6,"7":7,"8":8,"9":9,"10":10,"J":11,"Q":12,"K":13,"A":14 };
+      const SUIT_ORDER = { "♠":0,"♥":1,"♣":2,"♦":3 };
+      const makeHand = list => list.map(code => ({ id:code, suit:code[0], rank:code.slice(1), val:RANK_VAL[code.slice(1)] })).sort((a,b) => SUIT_ORDER[a.suit]-SUIT_ORDER[b.suit] || b.val-a.val);
+
+      const DEALS = [
+        { id:"d1", short:"原题① 飞西家♦Q", title:"老师真题 ① · 方块飞牌 + 梅花防撞车", trump:"NT", minTricks:5, maxTricks:6, goalText:"保底 5 墩（<5墩0分）｜满分 6 墩全得！", hint:"💡 老师提示：先打有技巧的花色（方块）！从南家出 ♦4 飞西家 ♦Q 一定飞中，再打梅花防撞车，6 墩全得！", reviewFull:"🎉 6 墩全得满分！完美做到“先打技巧花色 + 飞西家 ♦Q + 梅花不撞车”！", reviewMin:"✅ 拿到 5 墩保底！重打一次先从南家出 ♦4 飞西家 ♦Q（西出小，北放 ♦J）拿 6 墩满分！", reviewLow:"⚠️ 低于 5 墩会 0 分哦！检查是不是梅花 Q 撞到 AK 了？再试一次！", hands:{ N:["♣A","♣K","♣4","♦A","♦J","♦6"], S:["♣Q","♣8","♣6","♦K","♦10","♦4"], W:["♣J","♣7","♣3","♦Q","♦5","♦3"], E:["♣10","♣9","♣5","♦9","♦8","♦7"] } },
+        { id:"d2", short:"原题② 放弃飞牌+次级", title:"老师真题 ② · 识破红心飞不中 + 黑桃次级升级", trump:"NT", minTricks:1, maxTricks:2, goalText:"保底 1 墩（♥A）｜满分 2 墩（♥A + ♠次级）！", hint:"💡 老师提示：♥K 在东家一定飞不中，直接拿 ♥A（1墩）；黑桃先打 ♠K/Q 逼出西家 ♠A 升级再拿 1 墩！", reviewFull:"🎉 2 墩满分！红心顶级 1 墩 + 黑桃次级升级 1 墩，和老师示范一模一样！", reviewMin:"✅ 拿到 1 墩保底。试试先出黑桃 ♠K/♠Q 逼出西家 ♠A，多拿 1 墩！", reviewLow:"⚠️ 0 墩啦！♥A 直接兑现别浪费，黑桃先出 K/Q 逼出 A！", hands:{ N:["♠8","♠7","♠6","♥A","♥Q","♥9"], S:["♠K","♠Q","♠5","♥8","♥7","♥4"], W:["♠A","♠9","♠4","♥10","♥6","♥3"], E:["♠J","♠10","♠3","♥K","♥J","♥5"] } },
+        { id:"d3", short:"专项③ 顶级防撞车", title:"专项 ③ · 两门顶级大牌零撞车", trump:"NT", minTricks:5, maxTricks:6, goalText:"保底 5 墩｜满分 6 墩全得！", hint:"💡 专项要点：黑桃 S:AK3/N:Q64，方块 S:AQ3/N:K75。严格一方出大、另一方出小，6 墩全得！", reviewFull:"🎉 6 墩全得！两门顶级大牌零撞车！", reviewMin:"✅ 拿到 5 墩。有 1 墩大牌撞车浪费了，再来一次拿 6 墩！", reviewLow:"⚠️ 撞车太多啦！出 AK 时同伴一定要跟最小牌！", hands:{ N:["♠Q","♠6","♠4","♦K","♦7","♦5"], S:["♠A","♠K","♠3","♦A","♦Q","♦3"], W:["♠J","♠9","♠7","♦J","♦9","♦6"], E:["♠10","♠8","♠5","♦10","♦8","♦4"] } },
+        { id:"d4", short:"专项④ QJ10次级升级", title:"专项 ④ · 次级 QJ10 逼出 AK 升级", trump:"NT", minTricks:3, maxTricks:4, goalText:"保底 3 墩（♥AKQ）｜满分 4 墩（+♣10升级）！", hint:"💡 专项要点：先用 ♣Q、♣J 逼出对手的 ♣AK，把 ♣10 升级成第 4 墩，再稳拿红心 AKQ！", reviewFull:"🎉 4 墩满分！♣QJ 逼出 ♣AK 升级 ♣10，超棒！", reviewMin:"✅ 3 墩保底。试试先打梅花 Q、J 逼出 AK，让 ♣10 升级！", reviewLow:"⚠️ 低于 3 墩保底啦！红心 AKQ 别撞车，记得先发展梅花次级！", hands:{ N:["♣8","♣6","♣3","♥A","♥K","♥4"], S:["♣Q","♣J","♣10","♥Q","♥7","♥5"], W:["♣A","♣9","♣4","♥J","♥9","♥6"], E:["♣K","♣7","♣5","♥10","♥8","♥3"] } },
+        { id:"d5", short:"专项⑤ 有将先清将", title:"专项 ⑤ · 红心将牌先清将防将吃", trump:"♥", minTricks:5, maxTricks:6, goalText:"将牌 ♥｜保底 5 墩｜满分 6 墩全得！", hint:"💡 专项要点：对手共有 3 张红心将牌，东家只有 1 张黑桃！必须先清 2 轮红心清光对手将牌，否则黑桃大牌会被东家 ♥8 将吃！", reviewFull:"🎉 6 墩全得！先清光对手 3 张将牌再收黑桃，完美防将吃！", reviewMin:"✅ 5 墩。是不是被东家将吃了一张黑桃？先出 ♥A、♥Q 清光将牌再打黑桃！", reviewLow:"⚠️ 被对手将吃太多啦！有将牌局第一步一定先清光对手将牌！", hands:{ N:["♥K","♥9","♠A","♠K","♠Q","♠4"], S:["♥A","♥Q","♥J","♥6","♠6","♠3"], W:["♥10","♥5","♠J","♠9","♠8","♠7"], E:["♥8","♠10","♣9","♣7","♣5","♣3"] } }
       ];
 
       const QUIZ = [
-        { q:"1. 【选将】庄家 ♠5、♥4；明手 ♠2、♥4。选什么当将牌？", opts:["黑桃（♠）","红桃（♥）","无将（NT）"], ans:1, exp:"红桃联手 4+4=8 张够标准；黑桃只有 7 张不够。" },
-        { q:"2. 【定约】联手 26 点且无 8 张花色，选什么定约？目标几墩？", opts:["1NT，7 墩","3NT，9 墩","4♠，10 墩"], ans:1, exp:"25 点以上成局，无 8 张高花选 3NT，目标 3+6=9 墩。" },
-        { q:"3. 【战绩】定约 4♠，实际拿了 8 墩，记作什么？", opts:["+2，超 2","=，make","-2，宕 2"], ans:2, exp:"目标 10 墩少 2 墩，记作 -2（宕 2）。" },
-        { q:"4. 【摊牌】红桃是将牌，首攻后明手把红桃放哪边？", opts:["明手最右（庄家看在最左）","明手最左","中间"], ans:0, exp:"有将牌放明手最右侧，即庄家视角最左侧。" },
-        { q:"5. 【清将】我方 9 张将牌，前两轮对手跟 2 张和 1 张，还剩几张？", opts:["2 张","1 张，再清 1 轮停","0 张，已清光"], ans:1, exp:"对手共 13-9=4 张，已出 3 张，还剩 1 张。" },
-        { q:"6. 【顶级大牌】庄家 ♦AK，明手 ♦Q42，合理出牌赢几墩？", opts:["2 墩","3 墩","4 墩"], ans:1, exp:"3 张顶级 ≤ 张数 3，稳赢 3 墩。" },
-        { q:"7. 【次级升级】对手无将，我方 ♣QJ10 缺 AK 能升级几墩？只有 QJ 行吗？", opts:["1 墩；只有 QJ 不行","2 墩；只有 QJ 行","都不能"], ans:0, exp:"3 > 2 可升级 1 墩；2 不大于 2 不行。" },
-        { q:"8. 【飞牌】明手 ♥AQ，庄家 ♥62，飞中 ♥K 从谁先出？有将要先做什么？", opts:["明手先出；直接飞","庄家出小牌；先清光将牌","无所谓"], ans:1, exp:"从小牌向大牌出；有将先清光防被将吃。" }
+        { q:"1. 【考级规则】今晚桥牌一级部分牌局（30副×6张）有没有叫牌？主要考什么？", opts:["复杂叫牌","没有叫牌，单纯考察出牌规则和简单赢墩技巧","只考洗牌"], ans:1, exp:"老师说明：一级没有叫牌，就是单纯考察出牌规则和简单赢墩技巧！" },
+        { q:"2. 【铁律一】南家 ♣Q86、北家 ♣AK4，怎样出牌才能稳拿 3 墩？", opts:["南出 ♣Q 北也出 ♣A","一方出大、另一方出小（南出 ♣Q 北出 ♣4）","把 ♣Q 留到最后垫掉"], ans:1, exp:"避免大牌撞大牌，一方出大、一方出小才能拿满 3 墩。" },
+        { q:"3. 【出牌顺序】既有顶级大牌花色又有能飞牌/升级的花色，应该先打哪门？", opts:["有可以使用技巧的花色先打","随便先打哪门都一样","先把小牌送掉"], ans:0, exp:"老师原话：即便是部分牌局也要以获得更多赢墩为目的，有技巧的花色要先打！" },
+        { q:"4. 【真题①】南家 ♦K104、北家 ♦AJ6、西家有 ♦Q53，怎么打才能 6 墩全得？", opts:["从北家出 ♦A","从南家出 ♦K","从南家出 ♦4 飞西家的 ♦Q"], ans:2, exp:"从小向大出：南出 ♦4 飞西家 ♦Q 一定飞中，方块 3 墩全拿！" },
+        { q:"5. 【保底底线】真题① 如果不飞方块至少稳拿几墩？低于保底会怎样？", opts:["至少 5 墩；低于 5 墩可能直接 0 分","至少 2 墩","不飞也能拿 6 墩"], ans:0, exp:"至少顶级大牌要成功兑现！真题① 不飞牌稳拿 5 墩，低于 5 墩就是 0 分。" },
+        { q:"6. 【真题②】南 ♠KQ5 ♥874，北 ♠876 ♥AQ9，东家有 ♥K。怎么拿满 2 墩？", opts:["冒险飞红心 Q","红心飞不中直接拿 ♥A（1墩）；黑桃出 K/Q 逼出 A 升级（1墩）","两门都飞牌"], ans:1, exp:"♥K 在东家飞不中，放弃飞红心直接拿 ♥A；黑桃发展次级大牌，共 2 墩！" },
+        { q:"7. 【次级升级】对手无将，我方 ♣QJ10 缺 AK 能升级几墩？只有 ♣QJ 行吗？", opts:["升级 1 墩；只有 QJ 不行","升级 2 墩；只有 QJ 可以","都不能"], ans:0, exp:"3 > 2 升级 1 墩；只有 QJ（2 不大于 2）不行。" },
+        { q:"8. 【有将清将】有将牌局为何先清将，且清光对手后必须立刻停手？", opts:["防边花大牌被将吃；清光停手防过度清将浪费己方将牌","一直出将越多越好","不用清将"], ans:0, exp:"先清将保护边花大牌，对手 0 张立刻停手把剩将留到最后！" }
       ];
 
       const state = {
-        tab: "topology", sel: "root",
-        mastered: store.get("bridge_g3_off_mastered", {}),
-        plan: store.get("bridge_g3_off_plan", {}),
-        quiz: {}, mascotMood: "curious", quizMood: "curious",
-        contract: { level: 3, suit: "NT", tricks: 9 },
-        dummyTrump: "♥", drawTrump: { our: 9, rounds: [] },
-        clashMode: "smart", promoCase: 0,
-        finesse: { kPos: "W", westCard: "4", played: false }
+        tab:"topology", sel:"root",
+        mastered: store.get("bridge_l1_off_mastered", {}),
+        dealsFull: store.get("bridge_l1_off_deals", {}),
+        quiz:{}, mascotMood:"curious", quizMood:"curious",
+        clashMode:"smart", promoCase:0, finesseCase:"d1", finesseWest:"3", finessePlayed:false,
+        drawTrump:{ our:9, rounds:[] }, contract:{ level:3, suit:"NT", tricks:9 }, dummyTrump:"♥",
+        dealIdx:0, openHands:true, game:null, aiTimer:null
       };
 
       const mCnt = () => CORE.filter(id => state.mastered[id]).length;
-      const pCnt = () => PLAN.filter(s => state.plan[s.id]).length;
-      const stars = () => mCnt() * 2 + pCnt();
-      const cardHTML = (r, s, st) => `<span class="pcard ${(s==="♥"||s==="♦")?"red":"black"} ${st||""}"><span class="rank">${r}</span><span class="suit">${s}</span></span>`;
+      const dCnt = () => DEALS.filter(d => state.dealsFull[d.id]).length;
+      const stars = () => mCnt() * 2 + dCnt() * 3;
+      const cardHTML = (r, s, st, sz) => `<span class="pcard ${sz||"sm"} ${(s==="♥"||s==="♦")?"red":"black"} ${st||""}"><span class="rank">${r}</span><span class="suit">${s}</span></span>`;
 
       function updateHUD() {
         const m = mCnt();
-        document.getElementById("node-progress-pill").textContent = `🌳 ${m}/10 知识点`;
+        document.getElementById("node-progress-pill").textContent = `🌳 ${m}/${CORE.length} 知识点`;
+        document.getElementById("deal-progress-pill").textContent = `🃏 ${dCnt()}/${DEALS.length} 满分局`;
         document.getElementById("star-count").textContent = String(stars());
-        const nextM = MEDALS.find(x => m < x.req);
-        const cd = document.getElementById("medal-countdown");
+        const nextM = MEDALS.find(x => m < x.req), cd = document.getElementById("medal-countdown");
         if (nextM) { cd.className = "medal-countdown"; cd.textContent = `🏅 再学 ${nextM.req - m} 个拿${nextM.name}`; }
         else { cd.className = "medal-countdown ready"; cd.textContent = "👑 恭喜集齐全部勋章！"; }
         document.getElementById("header-medals").innerHTML = MEDALS.map(x => `<span class="medal-chip ${m>=x.req?"unlocked":""}">${x.icon}${m>=x.req?"✓":""}</span>`).join("");
@@ -505,7 +472,7 @@
 
       function openMedals() {
         const m = mCnt();
-        document.getElementById("medal-sub").textContent = `已掌握 ${m} / 10 个核心知识点，共获得 ⭐ ${stars()} 颗星星！`;
+        document.getElementById("medal-sub").textContent = `已掌握 ${m} / ${CORE.length} 个知识点，打通 ${dCnt()} / ${DEALS.length} 副满分实战局，共 ⭐ ${stars()} 颗星！`;
         document.getElementById("medal-grid").innerHTML = MEDALS.map(x => {
           const ok = m >= x.req;
           return `<div class="prize-card ${ok?"unlocked":"locked"}"><div style="font-size:38px;">${x.icon}</div><div style="font-size:14px;font-weight:900;">${x.name}</div><div style="font-size:12px;color:#64748b;font-weight:700;">${x.desc}</div><span style="padding:2px 8px;border-radius:999px;font-size:12px;font-weight:900;background:${ok?"#d1fae5":"#e2e8f0"};color:${ok?"#065f46":"#64748b"};">${ok?"已解锁 ✓":"差 "+(x.req-m)+" 个"}</span></div>`;
@@ -513,12 +480,15 @@
         document.getElementById("medal-modal").classList.add("open");
       }
 
+      function clearAi() { if (state.aiTimer) { clearTimeout(state.aiTimer); state.aiTimer = null; } }
       function switchTab(t) {
+        if (t !== "practice") clearAi();
         state.tab = t;
         document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
         document.querySelectorAll(".tab-view").forEach(v => v.classList.add("hidden"));
         document.getElementById(`view-${t}`).classList.remove("hidden");
         if (t === "topology") requestAnimationFrame(drawLines);
+        if (t === "practice" && !state.game) startDeal(state.dealIdx);
       }
 
       function renderTrees() {
@@ -532,16 +502,8 @@
           return `<button data-node="${id}" class="tree-node leaf ${state.sel===id?"active-glow":""}" style="background:${done?"#ecfdf5":"#fff"};border-color:${done?"#34d399":st.border};box-shadow:0 3px 0 ${done?"#a7f3d0":st.lip};"><span>${NODES[id].shortTitle}</span><span>${done?"⭐":"○"}</span></button>`;
         }).join("");
         document.getElementById("mobile-tree-wrap").innerHTML = `
-          <button data-node="root" class="tree-node ${state.sel==="root"?"active-glow":""}" style="background:#fefce8;border-color:#f59e0b;box-shadow:0 4px 0 #fde68a;"><strong>🎯 三年级迷你桥牌通关地图</strong></button>
-          <div class="mobile-branch">${STAGES.map(st => `
-            <div>
-              <button data-node="${st.id}" class="tree-node" style="background:${st.bg};border-color:${st.border};box-shadow:0 3px 0 ${st.lip};font-size:12px;font-weight:900;color:${st.text};">${st.badge} · ${st.title}</button>
-              <div class="mobile-branch">${KIDS[st.id].map(id => {
-                const done = Boolean(state.mastered[id]);
-                return `<button data-node="${id}" class="tree-node leaf" style="background:${done?"#ecfdf5":"#fff"};border-color:${done?"#34d399":st.border};box-shadow:0 3px 0 ${done?"#a7f3d0":st.lip};"><span>${NODES[id].shortTitle}</span><span>${done?"⭐":"玩 →"}</span></button>`;
-              }).join("")}</div>
-            </div>`).join("")}
-          </div>`;
+          <button data-node="root" class="tree-node ${state.sel==="root"?"active-glow":""}" style="background:#fefce8;border-color:#f59e0b;box-shadow:0 4px 0 #fde68a;"><strong>🎯 一级桥牌考级通关地图</strong></button>
+          <div class="mobile-branch">${STAGES.map(st => `<div><button data-node="${st.id}" class="tree-node" style="background:${st.bg};border-color:${st.border};box-shadow:0 3px 0 ${st.lip};font-size:12px;font-weight:900;color:${st.text};">${st.badge} · ${st.title}</button><div class="mobile-branch">${KIDS[st.id].map(id => { const done = Boolean(state.mastered[id]); return `<button data-node="${id}" class="tree-node leaf" style="background:${done?"#ecfdf5":"#fff"};border-color:${done?"#34d399":st.border};box-shadow:0 3px 0 ${done?"#a7f3d0":st.lip};"><span>${NODES[id].shortTitle}</span><span>${done?"⭐":"玩 →"}</span></button>`; }).join("")}</div></div>`).join("")}</div>`;
         document.querySelectorAll("[data-node]").forEach(b => b.onclick = () => selectNode(b.dataset.node, true));
         requestAnimationFrame(drawLines);
       }
@@ -569,8 +531,7 @@
 
       function closeDrawer() {
         document.getElementById("detail-backdrop").classList.add("hidden");
-        const w = document.getElementById("detail-wrap");
-        w.classList.remove("drawer-open"); w.classList.add("hide-mobile");
+        const w = document.getElementById("detail-wrap"); w.classList.remove("drawer-open"); w.classList.add("hide-mobile");
       }
 
       function selectNode(id, openM) {
@@ -584,12 +545,9 @@
         const idx = NAV.indexOf(n.id), prev = idx > 0 ? NAV[idx-1] : null, next = idx >= 0 && idx < NAV.length-1 ? NAV[idx+1] : null;
         document.getElementById("detail-panel").innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding-bottom:10px;border-bottom:2px dashed #e2e8f0;">
-            <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <div style="display:flex;align-items:center;gap:10px;">
               <div class="mascot-box ${state.mascotMood}">${mascotSvg(state.mascotMood, 54)}</div>
-              <div>
-                <span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:900;background:${st?st.bg:"#fefce8"};color:${st?st.text:"#d97706"};border:1.5px solid ${st?st.border:"#fcd34d"};">${n.badge}</span>
-                <h2 style="margin-top:4px;font-size:17px;">${n.title}</h2>
-              </div>
+              <div><span style="display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:900;background:${st?st.bg:"#fefce8"};color:${st?st.text:"#d97706"};border:1.5px solid ${st?st.border:"#fcd34d"};">${n.badge}</span><h2 style="margin-top:4px;">${n.title}</h2></div>
             </div>
             <div style="display:flex;gap:6px;flex-shrink:0;">
               ${n.isCore ? `<button id="btn-master" class="toy-btn ${done?"mint":"amber"}" type="button">${done?"⭐ 已掌握":"打卡掌握 +2⭐"}</button>` : ""}
@@ -597,37 +555,27 @@
             </div>
           </div>
           <div style="display:flex;flex-direction:column;gap:6px;">
-            <div style="font-size:12px;font-weight:900;color:#0369a1;">📐 核心公式 / 规律</div>
+            <div style="font-size:12px;font-weight:900;color:#0369a1;">📐 核心公式 / 铁律</div>
             ${n.formulas.map(f => `<div style="padding:8px 12px;border-radius:12px;background:#f0f9ff;border:2px solid #bae6fd;font-size:13px;font-weight:800;">${f}</div>`).join("")}
           </div>
           <div>
-            <div style="font-size:12px;font-weight:900;margin-bottom:6px;">🎮 玩法与操作要点</div>
+            <div style="font-size:12px;font-weight:900;margin-bottom:6px;">🎮 玩法与考级要点</div>
             <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;">
               ${n.points.map((p,i) => `<li style="display:flex;gap:8px;font-size:13px;font-weight:600;color:#475569;"><span style="width:20px;height:20px;border-radius:999px;background:#e0f2fe;color:#0369a1;font-size:12px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">${i+1}</span><span>${p}</span></li>`).join("")}
             </ul>
           </div>
           <div id="widget-box"></div>
           <div class="two-col">
-            <div style="padding:10px;border-radius:16px;background:#fff1f2;border:2px solid #fda4af;">
-              <div style="font-size:12px;font-weight:900;color:#be123c;margin-bottom:4px;">⚠️ 避坑提醒</div>
-              <div style="font-size:12px;font-weight:700;color:#475569;">${n.pitfall}</div>
-            </div>
-            <div style="padding:10px;border-radius:16px;background:#ecfdf5;border:2px solid #6ee7b7;">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-                <span style="font-size:12px;font-weight:900;color:#047857;">🗣️ 一句话口诀</span>
-                <button id="btn-read-m" class="btn-listen" style="padding:2px 9px;font-size:12px;" type="button"><span class="wave"><i></i><i></i><i></i></span> 读</button>
-              </div>
-              <div style="font-size:12px;font-weight:800;color:#065f46;">${n.mantra}</div>
-            </div>
+            <div style="padding:10px;border-radius:16px;background:#fff1f2;border:2px solid #fda4af;"><div style="font-size:12px;font-weight:900;color:#be123c;margin-bottom:4px;">⚠️ 避坑提醒</div><div style="font-size:12px;font-weight:700;color:#475569;">${n.pitfall}</div></div>
+            <div style="padding:10px;border-radius:16px;background:#ecfdf5;border:2px solid #6ee7b7;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><span style="font-size:12px;font-weight:900;color:#047857;">🗣️ 一句话口诀</span><button id="btn-read-m" class="btn-listen" style="padding:2px 9px;font-size:12px;" type="button"><span class="wave"><i></i><i></i><i></i></span> 读</button></div><div style="font-size:12px;font-weight:800;color:#065f46;">${n.mantra}</div></div>
           </div>
           <div style="padding-top:10px;border-top:2px dashed #e2e8f0;display:flex;justify-content:space-between;gap:8px;">
             <button id="btn-prev" class="toy-btn" ${prev?"":"disabled"} type="button">← ${prev?NODES[prev].shortTitle:"已是开头"}</button>
-            <button id="btn-next" class="toy-btn sky" ${next?"":"disabled"} type="button">${next?NODES[next].shortTitle:"已到最后"} →</button>
+            <button id="btn-next" class="toy-btn sky" type="button">${next?NODES[next].shortTitle:"去打实战桌"} →</button>
           </div>`;
-
         const bm = document.getElementById("btn-master");
         if (bm) bm.onclick = () => {
-          const pm = mCnt(); state.mastered[n.id] = !state.mastered[n.id]; store.set("bridge_g3_off_mastered", state.mastered);
+          const pm = mCnt(); state.mastered[n.id] = !state.mastered[n.id]; store.set("bridge_l1_off_mastered", state.mastered);
           if (state.mastered[n.id]) { state.mascotMood = "happy"; chime("ok"); boomConfetti(); if (MEDALS.some(x => pm < x.req && mCnt() >= x.req)) setTimeout(openMedals, 450); }
           else state.mascotMood = "curious";
           updateHUD(); renderTrees(); renderDetail(false);
@@ -635,7 +583,7 @@
         const bc = document.getElementById("btn-close-m"); if (bc) bc.onclick = closeDrawer;
         document.getElementById("btn-read-m").onclick = function () { speak(n.mantra, this); };
         if (prev) document.getElementById("btn-prev").onclick = () => selectNode(prev, false);
-        if (next) document.getElementById("btn-next").onclick = () => selectNode(next, false);
+        document.getElementById("btn-next").onclick = () => next ? selectNode(next, false) : (closeDrawer(), switchTab("practice"));
         if (n.widget) renderWidget(n.widget, document.getElementById("widget-box"));
         if (openM && window.innerWidth < 768) {
           document.getElementById("detail-backdrop").classList.remove("hidden");
@@ -646,78 +594,216 @@
 
       function renderWidget(type, box) {
         if (type === "root_overview") {
-          box.innerHTML = `<div style="padding:12px;border-radius:16px;background:#fefce8;border:2px solid #fde68a;"><div style="font-size:12px;font-weight:900;color:#92400e;margin-bottom:8px;">🚀 快去玩 5 个互动小实验室：</div><div style="display:flex;flex-wrap:wrap;gap:6px;"><button data-j="node_contract" class="toy-btn sky">定约计算器</button><button data-j="node_dummy" class="toy-btn mint">摊牌示意图</button><button data-j="node_draw_trump" class="toy-btn amber">清将演练器</button><button data-j="node_top_honors" class="toy-btn violet">防撞车演示</button><button data-j="node_finesse" class="toy-btn coral">飞牌实验室</button></div></div>`;
-          box.querySelectorAll("[data-j]").forEach(b => b.onclick = () => selectNode(b.dataset.j, false)); return;
+          box.innerHTML = `<div style="padding:12px;border-radius:16px;background:#fefce8;border:2px solid #fde68a;"><div style="font-size:12px;font-weight:900;color:#92400e;margin-bottom:8px;">🚀 考前冲刺直达：</div><div style="display:flex;flex-wrap:wrap;gap:6px;"><button id="go-d1" class="toy-btn coral">🃏 打老师真题①</button><button id="go-d2" class="toy-btn sky">🃏 打老师真题②</button><button id="go-qz" class="toy-btn violet">🎯 测一级8题</button></div></div>`;
+          box.querySelector("#go-d1").onclick = () => { closeDrawer(); startDeal(0); switchTab("practice"); };
+          box.querySelector("#go-d2").onclick = () => { closeDrawer(); startDeal(1); switchTab("practice"); };
+          box.querySelector("#go-qz").onclick = () => { closeDrawer(); switchTab("quiz"); }; return;
         }
-        if (type === "trump_compare") {
-          box.innerHTML = `<div class="two-col"><div style="padding:10px;border-radius:14px;background:#ecfdf5;border:2px solid #6ee7b7;font-size:12px;"><strong style="color:#047857;">✅ 有将牌（≥8张）</strong><br/>没同样边花时可出将牌赢墩（<strong>将吃</strong>）。</div><div style="padding:10px;border-radius:14px;background:#f0f9ff;border:2px solid #7dd3fc;font-size:12px;"><strong style="color:#0369a1;">🔷 无将 NT（≤7张）</strong><br/>没同样花色只能<strong>垫牌</strong>，无权比大小。</div></div>`; return;
+        if (type === "priority_guide") {
+          box.innerHTML = `<div style="padding:12px;border-radius:16px;background:#fffbeb;border:2px solid #fde68a;display:flex;flex-direction:column;gap:8px;"><div style="font-size:12px;font-weight:900;color:#b45309;">🧭 6张局开打前 3 秒思考流程</div><div class="three-col" style="text-align:center;font-size:12px;font-weight:800;"><div style="background:#fff;padding:6px;border-radius:10px;border:2px solid #fde68a;">1️⃣ 数顶级<br/><span style="color:#64748b;">保底不拿0</span></div><div style="background:#fff;padding:6px;border-radius:10px;border:2px solid #7dd3fc;">2️⃣ 找技巧<br/><span style="color:#0369a1;">飞牌/升级先</span></div><div style="background:#fff;padding:6px;border-radius:10px;border:2px solid #6ee7b7;">3️⃣ 能赢则赢<br/><span style="color:#047857;">绝不撞车</span></div></div><button id="pg-try" class="toy-btn amber">▶ 去 6 张牌实战桌亲手试打 →</button></div>`;
+          box.querySelector("#pg-try").onclick = () => { closeDrawer(); startDeal(0); switchTab("practice"); }; return;
         }
-        if (type === "contract_calc") {
-          const c = state.contract, t = c.level + 6, d = c.tricks - t;
-          const res = d === 0 ? "=（make 正好完成）" : d > 0 ? `+${d}（超 ${d} 墩！）` : `${d}（宕 ${Math.abs(d)}）`;
-          const col = d === 0 ? "#059669" : d > 0 ? "#0284c7" : "#e11d48";
-          box.innerHTML = `<div style="padding:12px;border-radius:16px;background:#f0f9ff;border:2px solid #7dd3fc;display:flex;flex-direction:column;gap:8px;"><div style="font-size:12px;font-weight:900;color:#0369a1;">🧮 定约与战绩计算器</div><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;font-weight:800;">阶数 <select id="cc-lv" class="toy-btn" style="padding:3px 8px;">${[1,2,3,4,5,6,7].map(l=>`<option value="${l}" ${l===c.level?"selected":""}>${l}</option>`).join("")}</select>${["NT","♠","♥","♦","♣"].map(s=>`<button data-cs="${s}" class="toy-btn ${s===c.suit?"sky":""}" style="padding:3px 8px;">${s}</button>`).join("")}</div><div><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;"><span>实际赢墩</span><span>${c.tricks} 墩</span></div><input id="cc-tr" type="range" min="0" max="13" value="${c.tricks}" style="width:100%;" /></div><div class="two-col"><div style="background:#fff;padding:8px;border-radius:12px;border:2px solid #bae6fd;"><strong>${c.level}${c.suit} → ${t} 墩</strong></div><div style="background:#fff;padding:8px;border-radius:12px;border:2px solid ${col};color:${col};font-weight:900;">${res}</div></div></div>`;
-          box.querySelector("#cc-lv").onchange = e => { c.level = Number(e.target.value); chime("ok"); renderWidget("contract_calc", box); };
-          box.querySelectorAll("[data-cs]").forEach(b => b.onclick = () => { c.suit = b.dataset.cs; chime("ok"); renderWidget("contract_calc", box); });
-          box.querySelector("#cc-tr").oninput = e => { c.tricks = Number(e.target.value); renderWidget("contract_calc", box); }; return;
+        if (type === "clash_demo") {
+          const ok = state.clashMode === "smart";
+          box.innerHTML = `<div style="padding:12px;border-radius:16px;background:#fffbeb;border:2px solid #fde68a;display:flex;flex-direction:column;gap:8px;"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;"><span style="font-size:12px;font-weight:900;color:#b45309;">🃏 真题① 梅花防撞车</span><div style="display:flex;gap:4px;"><button data-cm="smart" class="toy-btn ${ok?"mint":""}">✅ 合理出法</button><button data-cm="clash" class="toy-btn ${!ok?"coral":""}">❌ 撞车出法</button></div></div><div style="font-size:12px;">北明手 <strong>♣AK4</strong>，南庄家 <strong>♣Q86</strong></div>${ok?`<div class="three-col" style="text-align:center;font-size:12px;"><div style="background:#fff;padding:6px;border-radius:10px;border:2px solid #6ee7b7;"><strong>第1墩(赢)</strong><br/>${cardHTML("Q","♣","win","sm")} ${cardHTML("4","♣","","sm")}</div><div style="background:#fff;padding:6px;border-radius:10px;border:2px solid #6ee7b7;"><strong>第2墩(赢)</strong><br/>${cardHTML("K","♣","win","sm")} ${cardHTML("6","♣","","sm")}</div><div style="background:#fff;padding:6px;border-radius:10px;border:2px solid #6ee7b7;"><strong>第3墩(赢)</strong><br/>${cardHTML("A","♣","win","sm")} ${cardHTML("8","♣","","sm")}</div></div><div style="font-size:12px;font-weight:900;color:#047857;">🎉 稳赢 3 墩！</div>`:`<div class="two-col" style="text-align:center;font-size:12px;"><div style="background:#fff;padding:6px;border-radius:10px;border:2px solid #fda4af;"><strong>第1墩(撞车!)</strong><br/>${cardHTML("A","♣","win","sm")} ${cardHTML("Q","♣","lose","sm")}</div><div style="background:#fff;padding:6px;border-radius:10px;border:2px solid #cbd5e1;"><strong>第2墩(赢)</strong><br/>${cardHTML("K","♣","win","sm")} ${cardHTML("6","♣","","sm")}</div></div><div style="font-size:12px;font-weight:900;color:#be123c;">😢 只赢 2 墩，低于保底会 0 分！</div>`}</div>`;
+          box.querySelectorAll("[data-cm]").forEach(b => b.onclick = () => { state.clashMode = b.dataset.cm; chime(state.clashMode==="smart"?"ok":"err"); renderWidget("clash_demo", box); }); return;
         }
-        if (type === "dummy_layout") {
-          const t = state.dummyTrump, ord = {NT:["♠","♥","♣","♦"],"♠":["♠","♥","♣","♦"],"♥":["♥","♠","♦","♣"],"♦":["♦","♣","♥","♠"],"♣":["♣","♦","♠","♥"]};
-          const cols = {"♠":["A","Q","8"],"♥":["K","9","4"],"♦":["J","7","2"],"♣":["10","5","3"]};
-          box.innerHTML = `<div style="padding:12px;border-radius:16px;background:#ecfdf5;border:2px solid #6ee7b7;display:flex;flex-direction:column;gap:8px;"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;"><span style="font-size:12px;font-weight:900;color:#047857;">🃏 明手摊牌（庄家视角）</span><div style="display:flex;gap:4px;">${["♥","♠","♦","♣","NT"].map(s=>`<button data-dt="${s}" class="toy-btn ${s===t?"mint":""}" style="padding:2px 8px;font-size:12px;">${s}</button>`).join("")}</div></div><div class="felt-table"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;"><span>← 庄家最左（明手最右）</span><span>${t==="NT"?"无将":"将牌:"+t}</span></div><div class="four-col">${ord[t].map(s=>`<div class="felt-col ${s===t?"trump":""}"><span style="font-size:12px;font-weight:900;">${s===t?"将 "+s:s}</span>${cols[s].map(r=>cardHTML(r,s)).join("")}</div>`).join("")}</div></div></div>`;
-          box.querySelectorAll("[data-dt]").forEach(b => b.onclick = () => { state.dummyTrump = b.dataset.dt; chime("ok"); renderWidget("dummy_layout", box); }); return;
+        if (type === "promotion_demo") {
+          const cs = [{l:"真题② ♠KQ5 缺A",c:[["K","♠"],["Q","♠"],["5","♠"]],m:"缺1张(♠A)",s:"先出 ♠K 逼出西家 ♠A，♠Q 升级赢 1 墩！",ok:true,v:"✅ 2 > 1，成功升级 1 墩！"},{l:"缺AK有QJ10",c:[["Q","♣"],["J","♣"],["10","♣"]],m:"缺2张(♣AK)",s:"用 Q、J 逼出 AK，10 升级拿 1 墩！",ok:true,v:"✅ 3 > 2，成功升级 1 墩！"},{l:"陷阱：缺AK只有QJ",c:[["Q","♣"],["J","♣"]],m:"缺2张(♣AK)",s:"Q 被 A 吃、J 被 K 吃，无多余牌。",ok:false,v:"❌ 2 不大于 2，失败！"}];
+          const cur = cs[state.promoCase];
+          box.innerHTML = `<div style="padding:12px;border-radius:16px;background:#f0f9ff;border:2px solid #7dd3fc;display:flex;flex-direction:column;gap:8px;"><div style="display:flex;flex-wrap:wrap;gap:6px;">${cs.map((x,i)=>`<button data-pc="${i}" class="toy-btn ${i===state.promoCase?(x.ok?"sky":"coral"):""}" style="padding:4px 8px;font-size:12px;">${x.l}</button>`).join("")}</div><div style="background:#fff;padding:10px;border-radius:12px;border:2px solid ${cur.ok?"#6ee7b7":"#fda4af"};"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><div>${cur.c.map(x=>cardHTML(x[0],x[1],cur.ok?"highlight":"lose","sm")).join(" ")}</div><span style="font-size:12px;color:#64748b;">${cur.m}</span></div><div style="font-size:12px;font-weight:700;">${cur.s}</div><div style="font-size:12px;font-weight:900;color:${cur.ok?"#047857":"#be123c"};margin-top:4px;">${cur.v}</div></div></div>`;
+          box.querySelectorAll("[data-pc]").forEach(b => b.onclick = () => { state.promoCase = Number(b.dataset.pc); chime(cs[state.promoCase].ok?"ok":"err"); renderWidget("promotion_demo", box); }); return;
         }
+        if (type === "finesse_lab") {
+          const isD1 = state.finesseCase === "d1";
+          let msg = "";
+          if (state.finessePlayed) msg = isD1 ? `<div style="padding:8px;border-radius:10px;background:#d1fae5;color:#065f46;font-size:12px;font-weight:900;">🎉 飞中！南出 ♦4 ${state.finesseWest==="3"?"西出 ♦3，北放 ♦J 赢墩":"西出 ♦Q，北用 ♦A 吃掉"}，方块 3 墩全得！</div>` : `<div style="padding:8px;border-radius:10px;background:#fef3c7;color:#92400e;font-size:12px;font-weight:900;">💡 识破啦！♥K 在东家一定飞不中，直接拿 ♥A 转打黑桃次级！</div>`;
+          box.innerHTML = `<div style="padding:12px;border-radius:16px;background:#f0f9ff;border:2px solid #7dd3fc;display:flex;flex-direction:column;gap:8px;"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;"><span style="font-size:12px;font-weight:900;color:#0369a1;">🧪 老师双原题飞牌对比</span><div style="display:flex;gap:4px;"><button data-fc="d1" class="toy-btn ${isD1?"sky":""}" style="padding:2px 8px;font-size:12px;">真题① 飞♦Q</button><button data-fc="d2" class="toy-btn ${!isD1?"coral":""}" style="padding:2px 8px;font-size:12px;">真题② 不飞♥</button></div></div>${isD1?`<div style="display:flex;gap:6px;align-items:center;font-size:12px;font-weight:800;">西家出：<button data-fw="3" class="toy-btn ${state.finesseWest==="3"?"amber":""}" style="padding:2px 8px;">♦3</button><button data-fw="Q" class="toy-btn ${state.finesseWest==="Q"?"amber":""}" style="padding:2px 8px;">♦Q</button></div>`:""}<div class="felt-table" style="padding:10px;text-align:center;"><div><div style="font-size:12px;font-weight:900;">N 明手</div>${isD1?cardHTML("A","♦",state.finessePlayed&&state.finesseWest==="Q"?"win":"","sm")+" "+cardHTML("J","♦",state.finessePlayed&&state.finesseWest==="3"?"win":"","sm")+" "+cardHTML("6","♦","","sm"):cardHTML("A","♥",state.finessePlayed?"win":"","sm")+" "+cardHTML("Q","♥",state.finessePlayed?"lose":"","sm")+" "+cardHTML("9","♥","","sm")}</div><div style="display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:12px;">W西${isD1?"(♦Q)":""}</div>${isD1?cardHTML("Q","♦",state.finessePlayed&&state.finesseWest==="Q"?"lose":"","xs")+" "+cardHTML("3","♦",state.finessePlayed&&state.finesseWest==="3"?"dim":"","xs"):cardHTML("10","♥","","xs")+" "+cardHTML("3","♥","","xs")}</div><span style="font-size:12px;font-weight:900;">${isD1?"必中 ✓":"飞不中 ✕"}</span><div><div style="font-size:12px;">E东${!isD1?"(♥K)":""}</div>${!isD1?cardHTML("K","♥",state.finessePlayed?"highlight":"","xs")+" "+cardHTML("5","♥","","xs"):cardHTML("9","♦","","xs")+" "+cardHTML("7","♦","","xs")}</div></div><div>${isD1?cardHTML("K","♦","","sm")+" "+cardHTML("10","♦","","sm")+" "+cardHTML("4","♦",state.finessePlayed?"highlight":"","sm"):cardHTML("8","♥","","sm")+" "+cardHTML("7","♥","","sm")+" "+cardHTML("4","♥",state.finessePlayed?"highlight":"","sm")}<div style="font-size:12px;">S 庄家</div></div>${msg}</div><div style="display:flex;gap:6px;"><button id="fl-go" class="toy-btn amber" style="flex:1;">${isD1?"▶ 从南家出 ♦4 飞西家 ♦Q":"▶ 查看为何红心不飞"}</button><button id="fl-tb" class="toy-btn sky">🃏 打整副真题</button></div></div>`;
+          box.querySelectorAll("[data-fc]").forEach(b => b.onclick = () => { state.finesseCase = b.dataset.fc; state.finessePlayed = false; renderWidget("finesse_lab", box); });
+          box.querySelectorAll("[data-fw]").forEach(b => b.onclick = () => { state.finesseWest = b.dataset.fw; state.finessePlayed = false; renderWidget("finesse_lab", box); });
+          box.querySelector("#fl-go").onclick = () => { state.finessePlayed = true; chime("ok"); if (isD1) boomConfetti(); renderWidget("finesse_lab", box); };
+          box.querySelector("#fl-tb").onclick = () => { closeDrawer(); startDeal(isD1 ? 0 : 1); switchTab("practice"); }; return;
+        }
+        if (type === "trump_compare") { box.innerHTML = `<div class="two-col" style="font-size:12px;"><div style="padding:10px;border-radius:14px;background:#ecfdf5;border:2px solid #6ee7b7;"><strong style="color:#047857;">✅ 有将牌（≥8张）</strong><br/>缺门时可出将牌赢墩（将吃）。</div><div style="padding:10px;border-radius:14px;background:#f0f9ff;border:2px solid #7dd3fc;"><strong style="color:#0369a1;">🔷 无将 NT（≤7张）</strong><br/>缺门只能垫牌，无权比大小。</div></div>`; return; }
         if (type === "draw_trump_sim") {
           const dt = state.drawTrump, opp = 13 - dt.our, used = dt.rounds.reduce((a,b)=>a+b,0), rem = Math.max(0, opp - used);
-          box.innerHTML = `<div style="padding:12px;border-radius:16px;background:#ecfdf5;border:2px solid #6ee7b7;display:flex;flex-direction:column;gap:8px;"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;"><span style="font-size:12px;font-weight:900;color:#047857;">🧮 清将余数演练器</span><div style="display:flex;gap:4px;">${[8,9,10].map(n=>`<button data-our="${n}" class="toy-btn ${n===dt.our?"mint":""}" style="padding:2px 8px;font-size:12px;">${n}张</button>`).join("")}</div></div><div class="three-col" style="text-align:center;font-size:12px;"><div style="background:#fff;padding:6px;border-radius:12px;border:2px solid #a7f3d0;">对方总数<div style="font-size:18px;font-weight:900;">${opp}</div></div><div style="background:#fff;padding:6px;border-radius:12px;border:2px solid #bae6fd;">已跟出<div style="font-size:18px;font-weight:900;color:#0284c7;">${used}</div></div><div style="background:#fff;padding:6px;border-radius:12px;border:2px solid ${rem===0?"#10b981":"#fbbf24"};">还剩<div style="font-size:18px;font-weight:900;color:${rem===0?"#059669":"#d97706"};">${rem}</div></div></div><div style="display:flex;flex-wrap:wrap;gap:6px;"><button data-fw="2" ${rem===0?"disabled":""} class="toy-btn sky">两人跟(2)</button><button data-fw="1" ${rem===0?"disabled":""} class="toy-btn amber">一人跟(1)</button><button data-fw="0" ${rem===0?"disabled":""} class="toy-btn">都没跟(0)</button><button id="dt-rst" class="toy-btn" style="margin-left:auto;">重置</button></div>${rem===0?`<div style="font-size:12px;font-weight:900;color:#065f46;background:#d1fae5;padding:8px;border-radius:10px;">🎉 对手已清光！立刻停手兑现边花大牌！</div>`:""}</div>`;
-          box.querySelectorAll("[data-our]").forEach(b => b.onclick = () => { state.drawTrump = { our: Number(b.dataset.our), rounds: [] }; renderWidget("draw_trump_sim", box); });
+          box.innerHTML = `<div style="padding:12px;border-radius:16px;background:#ecfdf5;border:2px solid #6ee7b7;display:flex;flex-direction:column;gap:8px;"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;"><span style="font-size:12px;font-weight:900;color:#047857;">🧮 清将余数演练器</span><div style="display:flex;gap:4px;">${[8,9,10].map(n=>`<button data-our="${n}" class="toy-btn ${n===dt.our?"mint":""}" style="padding:2px 8px;font-size:12px;">${n}张</button>`).join("")}</div></div><div class="three-col" style="text-align:center;font-size:12px;"><div style="background:#fff;padding:6px;border-radius:10px;border:2px solid #a7f3d0;">对方总数<div style="font-size:18px;font-weight:900;">${opp}</div></div><div style="background:#fff;padding:6px;border-radius:10px;border:2px solid #bae6fd;">已跟出<div style="font-size:18px;font-weight:900;color:#0284c7;">${used}</div></div><div style="background:#fff;padding:6px;border-radius:10px;border:2px solid ${rem===0?"#10b981":"#fbbf24"};">还剩<div style="font-size:18px;font-weight:900;color:${rem===0?"#059669":"#d97706"};">${rem}</div></div></div><div style="display:flex;flex-wrap:wrap;gap:6px;"><button data-fw="2" ${rem===0?"disabled":""} class="toy-btn sky">两人跟(2)</button><button data-fw="1" ${rem===0?"disabled":""} class="toy-btn amber">一人跟(1)</button><button id="dt-rst" class="toy-btn" style="margin-left:auto;">重置</button></div>${rem===0?`<div style="font-size:12px;font-weight:900;color:#065f46;background:#d1fae5;padding:8px;border-radius:10px;">🎉 对手已清光！立刻停手！</div>`:""}</div>`;
+          box.querySelectorAll("[data-our]").forEach(b => b.onclick = () => { state.drawTrump = { our:Number(b.dataset.our), rounds:[] }; renderWidget("draw_trump_sim", box); });
           box.querySelectorAll("[data-fw]").forEach(b => b.onclick = () => { const f = Math.min(Number(b.dataset.fw), rem); dt.rounds.push(f); if (rem-f===0) { chime("ok"); boomConfetti(); } else chime("ok"); renderWidget("draw_trump_sim", box); });
           box.querySelector("#dt-rst").onclick = () => { dt.rounds = []; renderWidget("draw_trump_sim", box); }; return;
         }
         if (type === "overdraw_compare") {
-          box.innerHTML = `<div class="two-col" style="font-size:12px;"><div style="padding:10px;border-radius:14px;background:#ecfdf5;border:2px solid #6ee7b7;"><strong style="color:#047857;">✅ 刚好清光就停</strong><br/>省下己方将牌留作赢墩。</div><div style="padding:10px;border-radius:14px;background:#fff1f2;border:2px solid #fda4af;"><strong style="color:#be123c;">❌ 过度清将</strong><br/>对手没将了还出将浪费自己将牌！</div></div>`; return;
+          box.innerHTML = `<div style="padding:10px;border-radius:14px;background:#ecfdf5;border:2px solid #6ee7b7;display:flex;flex-direction:column;gap:8px;font-size:12px;"><strong style="color:#047857;">🧭 黄金顺序：先清将 → 技巧升级/飞牌 → 其他大牌 → 剩将放最后</strong><button id="od-go" class="toy-btn mint">🃏 去打「专项 ⑤ 有将先清将」 →</button></div>`;
+          box.querySelector("#od-go").onclick = () => { closeDrawer(); startDeal(4); switchTab("practice"); }; return;
         }
-        if (type === "clash_demo") {
-          const ok = state.clashMode === "smart";
-          box.innerHTML = `<div style="padding:12px;border-radius:16px;background:#fffbeb;border:2px solid #fde68a;display:flex;flex-direction:column;gap:8px;"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;"><span style="font-size:12px;font-weight:900;color:#b45309;">🃏 避免顶级大牌相撞</span><div style="display:flex;gap:4px;"><button data-cm="smart" class="toy-btn ${ok?"mint":""}">✅ 合理出法</button><button data-cm="clash" class="toy-btn ${!ok?"coral":""}">❌ 撞车出法</button></div></div><div style="font-size:12px;">庄家 <strong>♠AK</strong>，明手 <strong>♠Q42</strong></div>${ok?`<div class="three-col" style="text-align:center;font-size:12px;"><div style="background:#fff;padding:6px;border-radius:10px;border:2px solid #6ee7b7;"><strong>第1墩(赢)</strong><br/>${cardHTML("A","♠","win")} ${cardHTML("2","♠")}</div><div style="background:#fff;padding:6px;border-radius:10px;border:2px solid #6ee7b7;"><strong>第2墩(赢)</strong><br/>${cardHTML("K","♠","win")} ${cardHTML("4","♠")}</div><div style="background:#fff;padding:6px;border-radius:10px;border:2px solid #6ee7b7;"><strong>第3墩(赢)</strong><br/>${cardHTML("Q","♠","win")}</div></div><div style="font-size:12px;font-weight:900;color:#047857;">🎉 稳赢 3 墩！</div>`:`<div class="two-col" style="text-align:center;font-size:12px;"><div style="background:#fff;padding:6px;border-radius:10px;border:2px solid #fda4af;"><strong>第1墩(撞车!)</strong><br/>${cardHTML("A","♠","win")} ${cardHTML("Q","♠","lose")}</div><div style="background:#fff;padding:6px;border-radius:10px;border:2px solid #cbd5e1;"><strong>第2墩(赢)</strong><br/>${cardHTML("K","♠","win")} ${cardHTML("2","♠")}</div></div><div style="font-size:12px;font-weight:900;color:#be123c;">😢 只赢 2 墩！</div>`}</div>`;
-          box.querySelectorAll("[data-cm]").forEach(b => b.onclick = () => { state.clashMode = b.dataset.cm; chime(state.clashMode==="smart"?"ok":"err"); renderWidget("clash_demo", box); }); return;
+        if (type === "contract_calc") {
+          const c = state.contract, t = c.level + 6, d = c.tricks - t, res = d===0?"= make":d>0?`+${d} 超${d}`:`${d} 宕${Math.abs(d)}`;
+          box.innerHTML = `<div style="padding:10px;border-radius:14px;background:#f5f3ff;border:2px solid #c4b5fd;display:flex;flex-direction:column;gap:6px;font-size:12px;"><strong style="color:#6d28d9;">🧮 拓展：迷你桥牌定约计算器</strong><div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">阶数 <select id="cc-lv" class="toy-btn" style="padding:2px 6px;">${[1,2,3,4,5,6,7].map(l=>`<option value="${l}" ${l===c.level?"selected":""}>${l}</option>`).join("")}</select>${["NT","♠","♥","♦","♣"].map(s=>`<button data-cs="${s}" class="toy-btn ${s===c.suit?"violet":""}" style="padding:2px 7px;">${s}</button>`).join("")}</div><input id="cc-tr" type="range" min="0" max="13" value="${c.tricks}" style="width:100%;" /><div style="display:flex;justify-content:space-between;font-weight:900;"><span>${c.level}${c.suit} → ${t} 墩</span><span>实际 ${c.tricks} 墩：${res}</span></div></div>`;
+          box.querySelector("#cc-lv").onchange = e => { c.level = Number(e.target.value); renderWidget("contract_calc", box); };
+          box.querySelectorAll("[data-cs]").forEach(b => b.onclick = () => { c.suit = b.dataset.cs; renderWidget("contract_calc", box); });
+          box.querySelector("#cc-tr").oninput = e => { c.tricks = Number(e.target.value); renderWidget("contract_calc", box); }; return;
         }
-        if (type === "promotion_demo") {
-          const cs = [{l:"缺 A 有 KQ",c:[["K","♣"],["Q","♣"]],m:"缺 1 张(A)",s:"出 K 逼出 A，Q 升级稳拿 1 墩！",ok:true,v:"✅ 2 > 1，成功升级 1 墩！"},{l:"缺 AK 有 QJ10",c:[["Q","♦"],["J","♦"],["10","♦"]],m:"缺 2 张(AK)",s:"用 Q、J 逼出 AK，10 升级稳拿 1 墩！",ok:true,v:"✅ 3 > 2，成功升级 1 墩！"},{l:"陷阱：缺 AK 只有 QJ",c:[["Q","♦"],["J","♦"]],m:"缺 2 张(AK)",s:"Q 被 A 吃、J 被 K 吃，无多余牌。",ok:false,v:"❌ 2 不大于 2，失败！"}];
-          const cur = cs[state.promoCase];
-          box.innerHTML = `<div style="padding:12px;border-radius:16px;background:#fffbeb;border:2px solid #fde68a;display:flex;flex-direction:column;gap:8px;"><div style="display:flex;flex-wrap:wrap;gap:6px;">${cs.map((x,i)=>`<button data-pc="${i}" class="toy-btn ${i===state.promoCase?(x.ok?"amber":"coral"):""}" style="padding:4px 8px;font-size:12px;">${x.l}</button>`).join("")}</div><div style="background:#fff;padding:10px;border-radius:12px;border:2px solid ${cur.ok?"#6ee7b7":"#fda4af"};"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><div>${cur.c.map(x=>cardHTML(x[0],x[1],cur.ok?"highlight":"lose")).join(" ")}</div><span style="font-size:12px;color:#64748b;">${cur.m}</span></div><div style="font-size:12px;font-weight:700;">${cur.s}</div><div style="font-size:12px;font-weight:900;color:${cur.ok?"#047857":"#be123c"};margin-top:4px;">${cur.v}</div></div></div>`;
-          box.querySelectorAll("[data-pc]").forEach(b => b.onclick = () => { state.promoCase = Number(b.dataset.pc); chime(cs[state.promoCase].ok?"ok":"err"); renderWidget("promotion_demo", box); }); return;
+        if (type === "dummy_layout") {
+          const t = state.dummyTrump, ord = {NT:["♠","♥","♣","♦"],"♠":["♠","♥","♣","♦"],"♥":["♥","♠","♦","♣"],"♦":["♦","♣","♥","♠"],"♣":["♣","♦","♠","♥"]}, cols = {"♠":["A","Q","8"],"♥":["K","9","4"],"♦":["J","7","2"],"♣":["10","5","3"]};
+          box.innerHTML = `<div style="padding:10px;border-radius:14px;background:#f5f3ff;border:2px solid #c4b5fd;display:flex;flex-direction:column;gap:6px;"><div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:12px;color:#6d28d9;">🃏 明手摊牌（庄家视角）</strong><div style="display:flex;gap:4px;">${["♥","♠","♦","♣","NT"].map(s=>`<button data-dt="${s}" class="toy-btn ${s===t?"violet":""}" style="padding:2px 7px;font-size:12px;">${s}</button>`).join("")}</div></div><div class="felt-table" style="padding:8px;"><div class="four-col" style="text-align:center;">${ord[t].map(s=>`<div style="background:${s===t?"rgba(251,191,36,0.25)":"rgba(0,0,0,0.16)"};border-radius:8px;padding:4px;display:flex;flex-direction:column;align-items:center;gap:3px;"><span style="font-size:12px;font-weight:900;">${s===t?"将 "+s:s}</span>${cols[s].map(r=>cardHTML(r,s,"","xs")).join("")}</div>`).join("")}</div></div></div>`;
+          box.querySelectorAll("[data-dt]").forEach(b => b.onclick = () => { state.dummyTrump = b.dataset.dt; renderWidget("dummy_layout", box); });
         }
-        if (type === "finesse_lab") {
-          const f = state.finesse, kW = f.kPos === "W";
-          let msg = "";
-          if (f.played) msg = kW ? (f.westCard==="4" ? `<div style="margin-top:8px;padding:8px;border-radius:10px;background:#d1fae5;color:#065f46;font-size:12px;font-weight:900;">🎉 飞中！西出 ♠4，北出 ♠Q 赢墩，共赢 2 墩！</div>` : `<div style="margin-top:8px;padding:8px;border-radius:10px;background:#d1fae5;color:#065f46;font-size:12px;font-weight:900;">🎉 同样飞中！西出 ♠K，北用 ♠A 吃掉，Q 还能赢！</div>`) : `<div style="margin-top:8px;padding:8px;border-radius:10px;background:#ffe4e6;color:#9f1239;font-size:12px;font-weight:900;">😅 飞牌失败。K 在东家，只赢 1 墩。</div>`;
-          box.innerHTML = `<div style="padding:12px;border-radius:16px;background:#fffbeb;border:2px solid #fde68a;display:flex;flex-direction:column;gap:8px;"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;"><span style="font-size:12px;font-weight:900;color:#b45309;">🧪 飞牌实验室</span><div style="display:flex;gap:4px;"><button data-fk="W" class="toy-btn ${kW?"sky":""}" style="padding:2px 8px;font-size:12px;">K 在西</button><button data-fk="E" class="toy-btn ${!kW?"coral":""}" style="padding:2px 8px;font-size:12px;">K 在东</button></div></div>${kW?`<div style="display:flex;gap:6px;align-items:center;font-size:12px;font-weight:800;">西家出：<button data-fw="4" class="toy-btn ${f.westCard==="4"?"amber":""}" style="padding:2px 8px;">♠4</button><button data-fw="K" class="toy-btn ${f.westCard==="K"?"amber":""}" style="padding:2px 8px;">♠K</button></div>`:""}<div class="felt-table" style="text-align:center;"><div style="margin-bottom:6px;"><div style="font-size:12px;font-weight:900;">N 明手</div>${cardHTML("A","♠",f.played&&kW&&f.westCard==="K"?"win":"")} ${cardHTML("Q","♠",f.played?(kW?(f.westCard==="4"?"win":"highlight"):"lose"):"")}</div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><div><div style="font-size:12px;">W西${kW?"(K)":""}</div>${kW?cardHTML("K","♠",f.played&&f.westCard==="K"?"lose":"")+" "+cardHTML("4","♠",f.played&&f.westCard==="4"?"dim":""):cardHTML("9","♠")+" "+cardHTML("2","♠")}</div><span style="font-size:12px;font-weight:900;">${f.played?"结果":"待出牌"}</span><div><div style="font-size:12px;">E东${!kW?"(K)":""}</div>${!kW?cardHTML("K","♠",f.played?"win":"")+" "+cardHTML("4","♠"):cardHTML("9","♠")+" "+cardHTML("2","♠")}</div></div><div>${cardHTML("7","♠")} ${cardHTML("3","♠",f.played?"highlight":"")}<div style="font-size:12px;">S 庄家（从小向大）</div></div>${msg}</div><div style="display:flex;gap:6px;"><button id="fl-go" class="toy-btn amber" style="flex:1;">▶ 从南家出小牌 ♠3</button>${f.played?`<button id="fl-rst" class="toy-btn">重置</button>`:""}</div></div>`;
-          box.querySelectorAll("[data-fk]").forEach(b => b.onclick = () => { f.kPos = b.dataset.fk; f.played = false; renderWidget("finesse_lab", box); });
-          box.querySelectorAll("[data-fw]").forEach(b => b.onclick = () => { f.westCard = b.dataset.fw; f.played = false; renderWidget("finesse_lab", box); });
-          box.querySelector("#fl-go").onclick = () => { f.played = true; if (kW) { chime("ok"); boomConfetti(); } else chime("err"); renderWidget("finesse_lab", box); };
-          const r = box.querySelector("#fl-rst"); if (r) r.onclick = () => { f.played = false; renderWidget("finesse_lab", box); }; return;
-        }
-        if (type === "order_steps") { box.innerHTML = `<div style="padding:10px;border-radius:14px;background:#f5f3ff;border:2px solid #c4b5fd;font-size:12px;font-weight:900;color:#6d28d9;">① 先清将 → ② 升级/飞牌 → ③ 兑现其他大牌 → ④ 剩将放最后</div>`; return; }
-        if (type === "review_cta") { box.innerHTML = `<div style="padding:10px;border-radius:14px;background:#f5f3ff;border:2px solid #c4b5fd;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><strong style="font-size:12px;color:#6d28d9;">🎓 去检验一下吧：</strong><div style="display:flex;gap:6px;"><button id="cta-p" class="toy-btn">📅 计划</button><button id="cta-q" class="toy-btn violet">🎯 8题挑战</button></div></div>`; box.querySelector("#cta-p").onclick = () => switchTab("plan"); box.querySelector("#cta-q").onclick = () => switchTab("quiz"); }
       }
 
-      function renderPlan() {
-        const d = pCnt();
-        document.getElementById("plan-progress-pill").textContent = `${d} / ${PLAN.length} 关`;
-        document.getElementById("plan-progress-bar").style.width = `${Math.round(d / PLAN.length * 100)}%`;
-        const el = document.getElementById("plan-list");
-        el.innerHTML = PLAN.map(s => {
-          const ok = Boolean(state.plan[s.id]);
-          return `<label style="display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;background:${ok?"#ecfdf5":"#f8fafc"};border:2.5px solid ${ok?"#34d399":"#e2e8f0"};box-shadow:0 4px 0 ${ok?"#a7f3d0":"#e2e8f0"};cursor:pointer;"><input type="checkbox" data-pid="${s.id}" ${ok?"checked":""} style="margin-top:4px;width:18px;height:18px;accent-color:#10b981;" /><div style="flex:1;"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;"><strong style="${ok?"text-decoration:line-through;color:#64748b":""}">${s.title}</strong><span style="font-size:12px;font-weight:800;color:#0369a1;background:#e0f2fe;padding:2px 8px;border-radius:999px;">${s.time} · ${s.dur}</span></div><ul style="margin:6px 0;padding-left:18px;font-size:12px;color:#475569;font-weight:600;">${s.tasks.map(t=>`<li>${t}</li>`).join("")}</ul><div style="font-size:12px;color:#047857;font-weight:900;">🏅 过关标准：${s.pass}</div></div></label>`;
-        }).join("");
-        el.querySelectorAll("[data-pid]").forEach(cb => cb.onchange = () => {
-          state.plan[cb.dataset.pid] = cb.checked; store.set("bridge_g3_off_plan", state.plan);
-          if (cb.checked) { chime("ok"); boomConfetti(); }
-          updateHUD(); renderPlan();
-        });
+      /* ---------------- 6-Card Bridge Table Engine ---------------- */
+      const ORDER = ["S", "W", "N", "E"];
+      const SEAT_NAME = { S:"南家 (S)", W:"西家 (W)", N:"北家明手 (N)", E:"东家 (E)" };
+
+      function startDeal(idx) {
+        clearAi(); state.dealIdx = idx; const d = DEALS[idx];
+        state.game = { deal:d, hands:{ N:makeHand(d.hands.N), S:makeHand(d.hands.S), W:makeHand(d.hands.W), E:makeHand(d.hands.E) }, turn:"S", trick:[], trickNum:1, nsTricks:0, ewTricks:0, status:d.hint, statusTone:"info", resolving:false, finished:false };
+        renderPractice();
       }
 
+      function trickWinner(trick, trump) {
+        if (!trick.length) return null;
+        let best = trick[0];
+        for (let i = 1; i < trick.length; i++) {
+          const cur = trick[i], bT = trump !== "NT" && best.card.suit === trump, cT = trump !== "NT" && cur.card.suit === trump;
+          if (cT && !bT) best = cur;
+          else if (cT === bT && cur.card.suit === best.card.suit && cur.card.val > best.card.val) best = cur;
+        }
+        return best;
+      }
+
+      function legalCards(hand, trick) {
+        if (!trick.length) return hand;
+        const same = hand.filter(c => c.suit === trick[0].card.suit);
+        return same.length ? same : hand;
+      }
+
+      function pickAiCard(seat) {
+        const g = state.game, hand = g.hands[seat], legal = legalCards(hand, g.trick), trump = g.deal.trump;
+        if (!g.trick.length) {
+          const hi = [...legal].sort((a,b) => b.val - a.val);
+          return hi[0].val >= 13 ? hi[0] : hi[hi.length - 1];
+        }
+        const leadSuit = g.trick[0].card.suit, win = trickWinner(g.trick, trump), partner = seat === "W" ? "E" : "W", pWin = win.seat === partner, pos = g.trick.length;
+        const following = legal[0].suit === leadSuit && hand.some(c => c.suit === leadSuit);
+        if (following) {
+          const asc = [...legal].sort((a,b) => a.val - b.val);
+          if (pWin) return asc[0];
+          const beaters = asc.filter(c => !(trump !== "NT" && win.card.suit === trump && leadSuit !== trump) && c.val > win.card.val);
+          if (pos === 1) {
+            if (g.trick[0].card.val >= 12 && beaters.length && beaters[beaters.length - 1].val === 14) return beaters[beaters.length - 1];
+            return asc[0];
+          }
+          return beaters.length ? beaters[0] : asc[0];
+        } else {
+          if (trump !== "NT" && !pWin) {
+            const tr = legal.filter(c => c.suit === trump).sort((a,b) => a.val - b.val);
+            const wt = tr.filter(c => win.card.suit !== trump || c.val > win.card.val);
+            if (wt.length) return wt[0];
+          }
+          const nt = legal.filter(c => c.suit !== trump).sort((a,b) => a.val - b.val);
+          return nt.length ? nt[0] : [...legal].sort((a,b) => a.val - b.val)[0];
+        }
+      }
+
+      function playCard(seat, cardId) {
+        const g = state.game;
+        if (!g || g.finished || g.resolving || g.turn !== seat) return;
+        const hand = g.hands[seat], card = hand.find(c => c.id === cardId);
+        if (!card) return;
+        if (!legalCards(hand, g.trick).some(c => c.id === cardId)) {
+          chime("err"); g.status = `⚠️ 出牌规则：领出了 ${g.trick[0].card.suit}，${SEAT_NAME[seat]}有该花色必须先跟出哦！`; g.statusTone = "warn"; renderPractice(); return;
+        }
+        g.hands[seat] = hand.filter(c => c.id !== cardId);
+        g.trick.push({ seat, card });
+        if (seat === "S" || seat === "N") chime("ok");
+
+        if (g.trick.length < 4) {
+          const nxt = ORDER[(ORDER.indexOf(seat) + 1) % 4];
+          g.turn = nxt;
+          g.status = (nxt === "S" || nxt === "N") ? `👉 轮到 ${SEAT_NAME[nxt]} 出牌！` : `⏳ ${SEAT_NAME[nxt]} 正在跟牌...`;
+          g.statusTone = "info"; renderPractice();
+          if (nxt === "W" || nxt === "E") state.aiTimer = setTimeout(() => playCard(nxt, pickAiCard(nxt).id), 360);
+        } else {
+          g.resolving = true;
+          const win = trickWinner(g.trick, g.deal.trump), nsWon = win.seat === "S" || win.seat === "N";
+          if (nsWon) g.nsTricks++; else g.ewTricks++;
+          g.status = nsWon ? `✅ 第 ${g.trickNum} 墩：${SEAT_NAME[win.seat]} 用 ${win.card.suit}${win.card.rank} 赢下这一墩！` : `对手 ${SEAT_NAME[win.seat]} 用 ${win.card.suit}${win.card.rank} 赢下第 ${g.trickNum} 墩。`;
+          g.statusTone = nsWon ? "good" : "info"; renderPractice();
+
+          state.aiTimer = setTimeout(() => {
+            g.trick = []; g.resolving = false;
+            if (g.trickNum >= 6) {
+              g.finished = true;
+              if (g.nsTricks >= g.deal.maxTricks) {
+                g.status = g.deal.reviewFull; g.statusTone = "good"; chime("ok"); boomConfetti();
+                if (!state.dealsFull[g.deal.id]) { state.dealsFull[g.deal.id] = true; store.set("bridge_l1_off_deals", state.dealsFull); updateHUD(); }
+              } else if (g.nsTricks >= g.deal.minTricks) { g.status = g.deal.reviewMin; g.statusTone = "warn"; chime("ok"); }
+              else { g.status = g.deal.reviewLow; g.statusTone = "bad"; chime("err"); }
+              renderPractice();
+            } else {
+              g.trickNum++; g.turn = win.seat;
+              g.status = (win.seat === "S" || win.seat === "N") ? `👉 第 ${g.trickNum} 墩：轮到 ${SEAT_NAME[win.seat]} 领出！` : `⏳ 第 ${g.trickNum} 墩：对手 ${SEAT_NAME[win.seat]} 领出...`;
+              g.statusTone = "info"; renderPractice();
+              if (win.seat === "W" || win.seat === "E") state.aiTimer = setTimeout(() => playCard(win.seat, pickAiCard(win.seat).id), 420);
+            }
+          }, 760);
+        }
+      }
+
+      function renderPractice() {
+        const g = state.game; if (!g) return; const d = g.deal;
+        document.getElementById("btn-toggle-open").textContent = state.openHands ? "👀 明牌练习（看四家）" : "🙈 盲打模式（隐藏东西）";
+        document.getElementById("deal-selector").innerHTML = DEALS.map((x, i) => `<button data-didx="${i}" class="toy-btn ${i===state.dealIdx?"sky":state.dealsFull[x.id]?"mint":""}" type="button">${state.dealsFull[x.id]?"⭐ ":""}${x.short}</button>`).join("");
+        document.querySelectorAll("[data-didx]").forEach(b => b.onclick = () => startDeal(Number(b.dataset.didx)));
+
+        document.getElementById("deal-mission").innerHTML = `<div><div style="font-size:14px;font-weight:900;color:#92400e;">${d.title}</div><div style="font-size:12px;font-weight:800;color:#b45309;">🎯 ${d.goalText}</div></div><div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="pill-amber">定约：${d.trump==="NT"?"NT 无将":d.trump+" 将牌"}</span><span class="pill-mint">我方 NS：${g.nsTricks}</span><span class="pill-coral">对手 EW：${g.ewTricks}</span></div>`;
+
+        const actS = !g.finished && !g.resolving && g.turn === "S", actN = !g.finished && !g.resolving && g.turn === "N";
+        const legS = actS ? new Set(legalCards(g.hands.S, g.trick).map(c => c.id)) : new Set();
+        const legN = actN ? new Set(legalCards(g.hands.N, g.trick).map(c => c.id)) : new Set();
+        const pm = {}; g.trick.forEach(t => { pm[t.seat] = t.card; });
+
+        const hHand = (seat, cards, act, leg) => cards.length ? cards.map(c => `<button data-ps="${seat}" data-pid="${c.id}" class="pcard ${(c.suit==="♥"||c.suit==="♦")?"red":"black"} ${act?(leg.has(c.id)?"playable":"locked"):""}" type="button"><span class="rank">${c.rank}</span><span class="suit">${c.suit}</span></button>`).join("") : `<span style="font-size:12px;opacity:.75;">已出完</span>`;
+        const aHand = cards => cards.length ? cards.map(c => state.openHands ? cardHTML(c.rank, c.suit, "", "xs") : `<span class="pcard xs back">★</span>`).join("") : `<span style="font-size:12px;opacity:.7;">已出完</span>`;
+
+        document.getElementById("practice-table").innerHTML = `
+          <div class="hand-zone ${actN?"active":""}">
+            <div style="font-size:12px;font-weight:900;margin-bottom:6px;color:${actN?"#fde047":"#d1fae5"};">${actN?"👇 轮到北家明手 (N) 点牌出牌！":"NORTH · 北家明手 (N)"}</div>
+            <div class="cards-wrap">${hHand("N", g.hands.N, actN, legN)}</div>
+          </div>
+          <div class="mid-row">
+            <div class="hand-zone"><div style="font-size:12px;font-weight:900;margin-bottom:6px;">WEST · 西家 (W)</div><div class="cards-wrap tight">${aHand(g.hands.W)}</div></div>
+            <div class="trick-center">
+              <div style="display:flex;justify-content:space-between;width:100%;font-size:12px;font-weight:900;color:#fde68a;"><span>第 ${Math.min(g.trickNum,6)} / 6 墩</span><span>${d.trump==="NT"?"NT 无将":"将牌："+d.trump}</span></div>
+              <div class="trick-grid">
+                <div></div><div>${pm.N?cardHTML(pm.N.rank,pm.N.suit,"highlight","sm"):`<span style="opacity:.45;font-size:12px;">N</span>`}</div><div></div>
+                <div>${pm.W?cardHTML(pm.W.rank,pm.W.suit,"","sm"):`<span style="opacity:.45;font-size:12px;">W</span>`}</div>
+                <div style="padding:3px 9px;border-radius:999px;background:rgba(255,255,255,0.16);font-size:12px;font-weight:900;">${d.trump}</div>
+                <div>${pm.E?cardHTML(pm.E.rank,pm.E.suit,"","sm"):`<span style="opacity:.45;font-size:12px;">E</span>`}</div>
+                <div></div><div>${pm.S?cardHTML(pm.S.rank,pm.S.suit,"highlight","sm"):`<span style="opacity:.45;font-size:12px;">S</span>`}</div><div></div>
+              </div>
+            </div>
+            <div class="hand-zone"><div style="font-size:12px;font-weight:900;margin-bottom:6px;">EAST · 东家 (E)</div><div class="cards-wrap tight">${aHand(g.hands.E)}</div></div>
+          </div>
+          <div class="hand-zone ${actS?"active":""}">
+            <div style="font-size:12px;font-weight:900;margin-bottom:6px;color:${actS?"#fde047":"#d1fae5"};">${actS?"👇 轮到南家庄家 (S) 点牌出牌！":"SOUTH · 南家庄家 (S)"}</div>
+            <div class="cards-wrap">${hHand("S", g.hands.S, actS, legS)}</div>
+          </div>`;
+
+        document.querySelectorAll("[data-pid]").forEach(b => b.onclick = () => playCard(b.dataset.ps, b.dataset.pid));
+
+        const fb = document.getElementById("deal-feedback");
+        const bg = g.statusTone==="good"?"#ecfdf5":g.statusTone==="warn"?"#fffbeb":g.statusTone==="bad"?"#fff1f2":"#f0f9ff";
+        const bd = g.statusTone==="good"?"#34d399":g.statusTone==="warn"?"#f59e0b":g.statusTone==="bad"?"#fb7185":"#7dd3fc";
+        const fg = g.statusTone==="good"?"#065f46":g.statusTone==="warn"?"#92400e":g.statusTone==="bad"?"#9f1239":"#0369a1";
+        fb.style.background = bg; fb.style.borderColor = bd; fb.style.color = fg;
+        const nextI = (state.dealIdx + 1) % DEALS.length;
+        fb.innerHTML = `<div style="display:flex;align-items:center;gap:10px;flex:1;"><div>${mascotSvg(g.statusTone==="good"?"happy":(g.statusTone==="bad"||g.statusTone==="warn")?"wiggle":"curious", 44)}</div><span style="font-size:13px;">${g.status}</span></div>${g.finished?`<div style="display:flex;gap:8px;"><button id="fb-r" class="toy-btn">🔄 再打一次</button><button id="fb-n" class="toy-btn sky">下一副：${DEALS[nextI].short} →</button></div>`:""}`;
+        const rb = document.getElementById("fb-r"); if (rb) rb.onclick = () => startDeal(state.dealIdx);
+        const nb = document.getElementById("fb-n"); if (nb) nb.onclick = () => startDeal(nextI);
+      }
+
+      /* ---------------- Quiz ---------------- */
       function renderQuiz() {
         let r = 0, tot = 0; QUIZ.forEach((q, i) => { if (state.quiz[i] !== undefined) { tot++; if (state.quiz[i] === q.ans) r++; } });
         document.getElementById("quiz-mascot").className = `mascot-box ${state.quizMood}`;
@@ -728,7 +814,7 @@
           bn.classList.remove("hidden");
           bn.style.background = r >= 7 ? "#d1fae5" : "#fef3c7"; bn.style.color = r >= 7 ? "#065f46" : "#92400e";
           bn.style.border = `2px solid ${r>=7?"#10b981":"#f59e0b"}`;
-          bn.textContent = r >= 7 ? `🎉 恭喜通关！答对 ${r} / 8 题！` : `💪 答对 ${r} / 8 题，看看提示再挑战一次！`;
+          bn.textContent = r >= 7 ? `🎉 超级厉害！答对 ${r} / 8 题，今晚一级考级稳过！` : `💪 答对 ${r} / 8 题，看看提示再挑战一次！`;
         } else bn.classList.add("hidden");
         const list = document.getElementById("quiz-list");
         list.innerHTML = QUIZ.map((q, i) => {
@@ -747,17 +833,17 @@
       document.getElementById("medal-hud").onclick = openMedals;
       document.getElementById("medal-close").onclick = () => document.getElementById("medal-modal").classList.remove("open");
       document.getElementById("medal-modal").onclick = e => { if (e.target.id === "medal-modal") e.target.classList.remove("open"); };
-      const mb = document.getElementById("mute-btn");
-      mb.textContent = muted ? "🔇" : "🔊";
-      mb.onclick = () => { muted = !muted; store.set("bridge_g3_off_muted", muted); mb.textContent = muted ? "🔇" : "🔊"; if (!muted) chime("ok"); };
-      document.getElementById("btn-read-chant").onclick = function () {
-        speak("八张做将七无将，明手摊牌左放将；不足二五选一阶，二五成局加六算。开打有将先清将，十三减我算余量，对手清光立刻停，切莫浪费自家将！顶级大牌防撞车，一手出大一手小；次级升级先逼大，张数够多才有效；飞牌要从弱向强，位置对了就能赢；剩将留到最后打，超、平、宕来报战绩！", this);
-      };
-      document.getElementById("plan-reset-btn").onclick = () => { state.plan = {}; store.set("bridge_g3_off_plan", {}); updateHUD(); renderPlan(); };
+      const mb = document.getElementById("mute-btn"); mb.textContent = muted ? "🔇" : "🔊";
+      mb.onclick = () => { muted = !muted; store.set("bridge_l1_off_muted", muted); mb.textContent = muted ? "🔇" : "🔊"; if (!muted) chime("ok"); };
+      document.getElementById("btn-toggle-open").onclick = () => { state.openHands = !state.openHands; renderPractice(); };
+      document.getElementById("btn-deal-reset").onclick = () => startDeal(state.dealIdx);
       document.getElementById("quiz-reset-btn").onclick = () => { state.quiz = {}; state.quizMood = "curious"; renderQuiz(); };
+      document.getElementById("btn-read-chant").onclick = function () {
+        speak("一级考级不叫牌，六张小局仔细排；顶级大牌先保底，绝不撞车绝不埋。技巧花色要早打，能赢则赢别发呆；次级大牌先发展，逼出大牌赢墩来！飞牌看准敌大牌，从小向大飞出来；位置不对别硬飞，稳拿顶级最自在！有将定约先清将，清光敌将立刻停；剩将留到最后收，步步稳赢拿满分！", this);
+      };
       window.addEventListener("resize", () => { if (state.tab === "topology") requestAnimationFrame(drawLines); if (window.innerWidth >= 768) closeDrawer(); });
 
-      updateHUD(); renderTrees(); renderDetail(false); renderPlan(); renderQuiz();
+      updateHUD(); renderTrees(); renderDetail(false); startDeal(0); renderQuiz();
     })();
   </script>
 </body>
